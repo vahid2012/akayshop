@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'نکات بررسی اصالت محصولات آرایشی',
+  url: `${SITE.url}/articles/authenticity-check/`,
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>نکات بررسی اصالت محصولات آرایشی</title>
+    <meta
+      name="description"
+      content="چک‌لیست عمومی بررسی اصالت محصولات آرایشی پیش از خرید عمده: بسته‌بندی، کد محصول، منبع تأمین و پرسش‌هایی که پیش از سفارش باید بپرسید."
+    />
+    <link rel="canonical" href={`${SITE.url}/articles/authenticity-check/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[
+      { href: '/articles/', label: 'مقالات' },
+      { href: '/articles/authenticity-check/', label: 'نکات بررسی اصالت محصولات آرایشی' },
+    ]}
+    title="نکات بررسی اصالت محصولات آرایشی"
+    description="نکات اصالت محصولات"
+    canonical={`${SITE.url}/articles/authenticity-check/`}
+  />
+
+  <article class="section">
+    <div class="container article-body">
+      <h1>نکات بررسی اصالت محصولات آرایشی</h1>
+      <p>
+        در خرید عمده، اصالت محصولات اهمیت ویژه‌ای دارد؛ چون اعتبار فروشگاه شما به کیفیت
+        محصولاتی بستگی دارد که به مشتری می‌فروشید. این چک‌لیست عمومی، نکات کلیدی را مرور
+        می‌کند.
+      </p>
+
+      <h2>چک‌لیست پیش از خرید</h2>
+      <ul>
+        <li>از منبع تأمین شفاف بپرسید؛ مسیر تأمین محصول باید قابل توضیح باشد.</li>
+        <li>بسته‌بندی را بررسی کنید: کیفیت چاپ، درزبندی و یکدستی ظاهری کالا.</li>
+        <li>کد محصول و تاریخ انقضا را در زمان استعلام بپرسید و یادداشت کنید.</li>
+        <li>برای هر SKU، کشور تولید را جداگانه استعلام کنید؛ کشورِ برند همیشه کشورِ ساخت نیست.</li>
+        <li>در مورد هر ادعای مشخصات (سایز، ترکیبات، مجوزها) سؤال کنید و به حدس‌ها اکتفا نکنید.</li>
+      </ul>
+
+      <h2>سؤال‌های پیشنهادی هنگام استعلام</h2>
+      <p>
+        هنگام ثبت درخواست در صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a>، در پیام واتساپ خود این سؤال‌ها را هم
+        اضافه کنید: «کشور تولید این کد محصول چیست؟»، «تاریخ تولید و انقضا چه بازه‌ای است؟» و
+        «تأمین از کدام تأمین‌کننده انجام می‌شود؟».
+      </p>
+
+      <h2>برندهای قابل استعلام در آکای شاپ</h2>
+      <p>
+        محصولات برندهایی مانند <a href="/brands/golden-rose/">گلدن رز</a>،
+        <a href="/brands/flormar/">فلورمار</a> و <a href="/brands/farmasi/">فارماسی</a> را می‌توانید
+        در فهرست خود قرار دهید؛ فهرست کامل در صفحه
+        <a href="/brands/">برندهای آکای شاپ</a> موجود است.
+      </p>
+
+      <h2>واقعیت‌های قانونی را در نظر بگیرید</h2>
+      <p>
+        امکان واردات و فروش قانونی هر محصول در ایران به مجوزها و مقررات آن زمان بستگی دارد؛
+        هیچ ادعای عمومی درباره «همه محصولات قابل واردات‌اند» وجود ندارد. وضعیت هر محصول را در
+        زمان استعلام جداگانه بررسی کنید. برای اطلاعات مرتبط با تجارت خارجی و منبع‌یابی،
+        <a href="https://kotajyar.ir/" target="_blank" rel="noopener noreferrer">Kotajyar.ir</a>
+        سامانه‌ای برای ثبت درخواست‌های تجاری و پیگیری منبع‌یابی محصولات است.
+      </p>
+
+      <div class="related-box">
+        <h2>مطالب مرتبط</h2>
+        <ul>
+          <li><a href="/articles/wholesale-guide-turkey/">راهنمای خرید عمده لوازم آرایشی ترکیه</a></li>
+          <li><a href="/articles/skincare-selection-guide/">راهنمای انتخاب محصولات مراقبت پوست</a></li>
+          <li><a href="/faq/">سؤالات متداول</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>

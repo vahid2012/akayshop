@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Card from '../../components/Card.astro';
+import { CATEGORIES } from '../../data/categories';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'دسته‌بندی محصولات',
+  url: `${SITE.url}/categories/`,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>دسته‌بندی محصولات آرایشی و بهداشتی</title>
+    <meta
+      name="description"
+      content="خرید عمده محصولات آرایشی و بهداشتی بر اساس دسته‌بندی: محصولات لب، کرم پودر، ریمل، مراقبت پوست، ضدآفتاب، مراقبت مو، مراقبت بدن و بهداشت شخصی از برندهای ترکیه."
+    />
+    <link rel="canonical" href={`${SITE.url}/categories/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/categories/', label: 'دسته‌بندی محصولات' }]} title="دسته‌بندی محصولات" description="دسته‌بندی محصولات" canonical={`${SITE.url}/categories/`} />
+
+  <section class="section">
+    <div class="container">
+      <h1>دسته‌بندی محصولات</h1>
+      <p>
+        محصولات آرایشی و بهداشتی ترکیه را بر اساس گروه محصولی بررسی کنید. برای همه دسته‌ها،
+        حداقل سفارش ۵ عدد از هر محصول اعمال می‌شود؛ نحوه ثبت درخواست در صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a> توضیح داده شده است.
+      </p>
+      <div class="grid grid-3">
+        {CATEGORIES.map((c) => (
+          <Card
+            href={`/categories/${c.slug}/`}
+            title={c.name}
+            text={c.description}
+            image={c.image}
+            imageAlt={c.imageAlt}
+            meta={`گروه: ${c.group}`}
+          />
+        ))}
+      </div>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/brands/">برندهای قابل تأمین از ترکیه</a></li>
+          <li><a href="/articles/skincare-selection-guide/">راهنمای انتخاب محصولات مراقبت پوست</a></li>
+          <li><a href="/wholesale-order/">ثبت درخواست عمده</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

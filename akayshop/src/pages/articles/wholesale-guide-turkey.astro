@@ -1,0 +1,100 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'راهنمای خرید عمده لوازم آرایشی ترکیه',
+  url: `${SITE.url}/articles/wholesale-guide-turkey/`,
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>راهنمای خرید عمده لوازم آرایشی ترکیه</title>
+    <meta
+      name="description"
+      content="راهنمای عملی خرید عمده لوازم آرایشی ترکیه: انتخاب برند، حداقل سفارش، استعلام قیمت و موجودی، زمان تحویل تقریبی و نکات پیش از ثبت سفارش."
+    />
+    <link rel="canonical" href={`${SITE.url}/articles/wholesale-guide-turkey/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[
+      { href: '/articles/', label: 'مقالات' },
+      { href: '/articles/wholesale-guide-turkey/', label: 'راهنمای خرید عمده لوازم آرایشی ترکیه' },
+    ]}
+    title="راهنمای خرید عمده لوازم آرایشی ترکیه"
+    description="راهنمای خرید عمده"
+    canonical={`${SITE.url}/articles/wholesale-guide-turkey/`}
+  />
+
+  <article class="section">
+    <div class="container article-body">
+      <h1>راهنمای خرید عمده لوازم آرایشی ترکیه</h1>
+      <p>
+        خرید عمده لوازم آرایشی ترکیه برای فروشگاه‌ها و سالن‌های زیبایی راهی برای تنوع‌بخشی به
+        سبد محصول با برندهای شناخته‌شده است. در این راهنما مراحل عملی سفارش عمده را مرور
+        می‌کنیم.
+      </p>
+
+      <h2>۱. شناخت برندها و گروه‌های محصولی</h2>
+      <p>
+        پیش از سفارش، فهرست برندهای قابل تأمین را بشناسید. معرفی هر برند در صفحه
+        <a href="/brands/">برندهای آکای شاپ</a> آمده و گروه‌های محصولی از
+        <a href="/categories/lip-products/">محصولات لب</a> تا
+        <a href="/categories/hair-care/">مراقبت از مو</a> در صفحه
+        <a href="/categories/">دسته‌بندی محصولات</a> دسته‌بندی شده‌اند.
+      </p>
+
+      <h2>۲. تعیین حداقل تعداد</h2>
+      <p>
+        حداقل سفارش در آکای شاپ ۵ عدد از هر محصول است. این حداقل به‌صورت مستقل برای هر محصول
+        اعمال می‌شود؛ یعنی اگر دو محصول مختلف سفارش دهید، از هر کدام حداقل ۵ عدد لازم است.
+      </p>
+
+      <h2>۳. استعلام قیمت و موجودی</h2>
+      <p>
+        قیمت‌ها به‌صورت آنلاین منتشر نمی‌شود؛ چون نرخ ارز، موجودی تأمین‌کننده و شرایط لحظه‌ای
+        بازار بر قیمت نهایی اثر می‌گذارد. فهرست محصولات خود را از طریق صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a> ارسال کنید تا پس از بررسی، قیمت و موجودی
+        از طریق واتساپ اعلام شود.
+      </p>
+
+      <h2>۴. زمان تحویل</h2>
+      <p>
+        زمان تقریبی تحویل ۷ تا ۱۰ روز کاری از ترکیه است که پس از تأیید سفارش و شرایط تأمین و
+        ارسال محاسبه می‌شود. جزئیات کامل را در صفحه
+        <a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a> بخوانید.
+      </p>
+
+      <h2>۵. بررسی اصالت پیش از خرید</h2>
+      <p>
+        پیش از ثبت سفارش نهایی، چک‌لیست
+        <a href="/articles/authenticity-check/">نکات بررسی اصالت محصولات آرایشی</a> را مرور
+        کنید و در مورد هر محصول، مشخصات دقیق را در زمان استعلام بپرسید.
+      </p>
+
+      <div class="callout">
+        برای سفرهای کاری به ترکیه و حضور در نمایشگاه‌های تخصصی،
+        <a href="https://akaybiz.ir/" target="_blank" rel="noopener noreferrer">Akaybiz.ir</a>
+        تورهای تجاری و نمایشگاهی با جلسات B2B برگزار می‌کند؛ گزینه‌ای برای بازرگانانی که می‌خواهند
+        تأمین‌کنندگان را حضوری بشناسند.
+      </div>
+
+      <div class="related-box">
+        <h2>مطالب مرتبط</h2>
+        <ul>
+          <li><a href="/articles/turkish-brands-overview/">معرفی برندهای آرایشی ترکیه</a></li>
+          <li><a href="/articles/wholesale-for-stores/">راهنمای سفارش عمده برای فروشگاه‌های آرایشی</a></li>
+          <li><a href="/wholesale-order/">ثبت سفارش عمده</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>

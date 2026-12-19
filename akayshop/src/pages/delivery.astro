@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { DELIVERY_NOTE, ORDER_STEPS } from '../data/content';
+import { EXTERNAL_LINKS } from '../data/external';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'شرایط تأمین و تحویل محصولات از ترکیه',
+  url: `${SITE.url}/delivery/`,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>شرایط تأمین و تحویل محصولات از ترکیه</title>
+    <meta
+      name="description"
+      content="زمان تقریبی تحویل سفارش‌های عمده آکای شاپ: ۷ تا ۱۰ روز کاری از ترکیه پس از تأیید سفارش و شرایط تأمین و ارسال. مراحل سفارش را ببینید."
+    />
+    <link rel="canonical" href={`${SITE.url}/delivery/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/delivery/', label: 'تحویل و ارسال' }]} title="تحویل و ارسال" description="شرایط تحویل" canonical={`${SITE.url}/delivery/`} />
+
+  <section class="section">
+    <div class="container article-body">
+      <h1>شرایط تأمین و تحویل محصولات از ترکیه</h1>
+      <div class="callout">{DELIVERY_NOTE}</div>
+      <p>
+        این زمان تقریبی است و به عواملی مانند موجودی محصولات نزد تأمین‌کنندگان، حجم سفارش و
+        شرایط ارسال بستگی دارد. هیچ تضمین قطعی برای زمان تحویل، ترخیص گمرکی یا همکاری با شرکت
+        حمل‌ونقل مشخص ارائه نمی‌شود؛ جزئیات دقیق در زمان تأیید سفارش اعلام می‌شود.
+      </p>
+
+      <h2>مراحل سفارش</h2>
+      <div class="steps">
+        {ORDER_STEPS.map((s) => (
+          <div class="step">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>آنچه در زمان استعلام باید مشخص کنید</h2>
+      <ul>
+        <li>فهرست محصولات و تعداد موردنیاز (حداقل ۵ عدد از هر محصول).</li>
+        <li>شهر مقصد برای بررسی شرایط ارسال.</li>
+        <li>زمان‌بندی مورد انتظار خرید خود.</li>
+      </ul>
+
+      <h2>سؤالات بیشتر</h2>
+      <p>
+        پاسخ پرسش‌های رایج درباره حداقل تعداد، نحوه استعلام و پرداخت را در صفحه
+        <a href="/faq/">سؤالات متداول</a> بخوانید. برای شروع سفارش به صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a> بروید.
+      </p>
+
+      <h2>منابع تکمیلی تجاری</h2>
+      <p>
+        اگر به دنبال ثبت ساختاریافته درخواست‌های وارداتی یا منبع‌یابی محصولات تجاری هستید،
+        <a href={EXTERNAL_LINKS[1].href} target="_blank" rel="noopener noreferrer">{EXTERNAL_LINKS[1].domain}</a>
+        {EXTERNAL_LINKS[1].context}
+      </p>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/about/">درباره آکای شاپ</a></li>
+          <li><a href="/brands/">برندهای قابل تأمین</a></li>
+          <li><a href="/articles/wholesale-guide-turkey/">راهنمای خرید عمده لوازم آرایشی ترکیه</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

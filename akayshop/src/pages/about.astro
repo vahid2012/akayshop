@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'درباره آکای شاپ',
+  url: `${SITE.url}/about/`,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>درباره آکای شاپ</title>
+    <meta
+      name="description"
+      content="آکای شاپ یک کسب‌وکار عمده‌فروشی (B2B) است که محصولات آرایشی و بهداشتی اورجینال ترکیه را برای فروشگاه‌ها، سالن‌های زیبایی و پخش‌کنندگان در ایران تأمین می‌کند."
+    />
+    <link rel="canonical" href={`${SITE.url}/about/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/about/', label: 'درباره ما' }]} title="درباره ما" description="درباره آکای شاپ" canonical={`${SITE.url}/about/`} />
+
+  <article class="section">
+    <div class="container article-body">
+      <h1>درباره آکای شاپ</h1>
+      <p>
+        آکای شاپ یک کسب‌وکار عمده‌فروشی (B2B) است که محصولات آرایشی و بهداشتی اورجینال ترکیه را
+        برای مشتریان کسب‌وکاری در ایران تأمین می‌کند. مشتریان ما شامل فروشگاه‌های آرایشی، سالن‌های
+        زیبایی، عمده‌فروش‌ها، پخش‌کنندگان منطقه‌ای و فروشگاه‌های اینترنتی لوازم آرایشی هستند.
+        فروش خرد به مصرف‌کنندگان شخصی انجام نمی‌شود.
+      </p>
+
+      <h2>مدل کاری ما</h2>
+      <p>
+        مشتریان فهرست محصولات موردنیاز خود را از میان برندهای معرفی‌شده در سایت انتخاب می‌کنند.
+        قیمت و موجودی به‌صورت آنلاین منتشر نمی‌شود؛ پس از ثبت درخواست، استعلام از ترکیه انجام و
+        نتیجه از طریق واتساپ اعلام می‌شود. حداقل سفارش ۵ عدد از هر محصول است. زمان تقریبی تحویل
+        ۷ تا ۱۰ روز کاری از ترکیه است که پس از تأیید سفارش و شرایط تأمین و ارسال محاسبه می‌شود.
+      </p>
+
+      <h2>محصولات و برندها</h2>
+      <p>
+        تمرکز ما بر برندهای شناخته‌شده ترکیه است؛ از جمله <a href="/brands/golden-rose/">گلدن رز</a>،
+        <a href="/brands/flormar/">فلورمار</a>، <a href="/brands/pastel/">پاستل</a>،
+        <a href="/brands/farmasi/">فارماسی</a> و <a href="/brands/bioxcin/">بیوکسین</a>.
+        فهرست کامل در صفحه <a href="/brands/">برندهای آکای شاپ</a> و گروه‌های محصولی در صفحه
+        <a href="/categories/">دسته‌بندی محصولات</a> قابل مشاهده است.
+      </p>
+
+      <h2>موقعیت مکانی</h2>
+      <p>{SITE.address}</p>
+      <p>
+        ایران و ترکیه از مسیر زمینی و تجاری نزدیک به هم قرار دارند و استان آذربایجان غربی یکی از
+        مسیرهای فعال تجاری با ترکیه و عراق است. برای آشنایی با مرجع تخصصی صادرات، واردات و خدمات
+        گمرکی استان آذربایجان غربی می‌توانید به
+        <a href="https://urummarkaz.ir/" target="_blank" rel="noopener noreferrer">Urummarkaz.ir</a>
+        مراجعه کنید.
+      </p>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
+          <li><a href="/wholesale-order/">راهنمای ثبت سفارش عمده</a></li>
+          <li><a href="/contact/">تماس با آکای شاپ</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>

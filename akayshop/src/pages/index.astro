@@ -1,0 +1,177 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import { SITE } from '../data/site';
+import { BRANDS, getBrandImage } from '../data/brands';
+import { CATEGORIES } from '../data/categories';
+import { ORDER_STEPS } from '../data/content';
+import { EXTERNAL_LINKS } from '../data/external';
+
+const catImage = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.image ?? '';
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: SITE.slogan,
+  url: SITE.url,
+  description: SITE.description,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>{SITE.slogan}</title>
+    <meta
+      name="description"
+      content="آکای شاپ، تأمین‌کننده عمده لوازم آرایشی و بهداشتی اورجینال ترکیه برای فروشگاه‌ها و سالن‌های زیبایی. خرید عمده گلدن رز، فلورمار، پاستل و سایر برندها با حداقل ۵ عدد از هر محصول."
+    />
+    <link rel="canonical" href={SITE.url + '/'} />
+    <meta property="og:title" content={SITE.slogan} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE.url + '/'} />
+    <meta property="og:locale" content="fa_IR" />
+    <script type="application/ld+json" set:html={JSON.stringify(pageJsonLd)} />
+  </fragment>
+
+  <section class="hero">
+    <div class="container">
+      <h1>{SITE.slogan}</h1>
+      <p class="lead">
+        آکای شاپ کسب‌وکاری عمده‌فروشی (B2B) است؛ محصولات آرایشی و بهداشتی اورجینال ترکیه را برای
+        فروشگاه‌های آرایشی، سالن‌های زیبایی، عمده‌فروش‌ها، پخش‌کنندگان منطقه‌ای و فروشگاه‌های
+        اینترنتی تأمین می‌کند. حداقل سفارش ۵ عدد از هر محصول است و قیمت و موجودی از طریق استعلام
+        در واتساپ اعلام می‌شود.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/wholesale-order/">ثبت سفارش عمده</a>
+        <a class="btn btn-outline" href="/brands/">مشاهده برندها</a>
+      </div>
+      <p class="hero-badges">
+        <span>حداقل سفارش: ۵ عدد از هر محصول</span>
+        <span>تحویل تقریبی: ۷ تا ۱۰ روز کاری از ترکیه</span>
+        <span>پاسخ‌گویی: آقای آکای در واتساپ</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>برندهای قابل تأمین از ترکیه</h2>
+        <p>
+          محصولات برندهای شناخته‌شده آرایشی و بهداشتی ترکیه را برای کسب‌وکار خود تأمین کنید.
+          فهرست کامل برندها در صفحه <a href="/brands/">برندهای آکای شاپ</a> موجود است.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        {BRANDS.map((b) => {
+          const img = getBrandImage(b.slug);
+          return (
+            <Card
+              href={`/brands/${b.slug}/`}
+              title={`${b.name} — ${b.namePersian}`}
+              text={b.focus}
+              image={img.image}
+              imageAlt={img.imageAlt}
+              meta={`تأمین از ${b.origin}`}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>دسته‌بندی محصولات</h2>
+        <p>
+          از محصولات لب و آرایش چشم تا مراقبت پوست، مو و بهداشت شخصی — فهرست کامل در صفحه
+          <a href="/categories/">دسته‌بندی محصولات</a>.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        {CATEGORIES.slice(0, 8).map((c) => (
+          <Card
+            href={`/categories/${c.slug}/`}
+            title={c.name}
+            text={c.description}
+            image={c.image}
+            imageAlt={c.imageAlt}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>مراحل سفارش عمده</h2>
+        <p>پنج گام از انتخاب محصول تا پیگیری سفارش — توضیح کامل در صفحه <a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a>.</p>
+      </div>
+      <div class="steps">
+        {ORDER_STEPS.map((s) => (
+          <div class="step">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>راهنماها و مقالات</h2>
+        <p>مطالب کاربردی برای خرید عمده و شناخت برندهای ترکیه — فهرست کامل در <a href="/articles/">مقالات آکای شاپ</a>.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3><a href="/articles/wholesale-guide-turkey/">راهنمای خرید عمده لوازم آرایشی ترکیه</a></h3>
+            <p class="card-text">
+              هر آنچه پیش از اولین سفارش عمده از ترکیه باید بدانید: از حداقل تعداد و زمان تحویل
+              تا نحوه استعلام قیمت.
+            </p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3><a href="/articles/turkish-brands-overview/">معرفی برندهای آرایشی ترکیه</a></h3>
+            <p class="card-text">
+              شناخت برندهای پرطرفدار ترکیه از گلدن رز و فلورمار تا بیوکسین و د پیورست سالوشنز
+              برای انتخاب سبد محصول فروشگاه شما.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/about/">درباره آکای شاپ و مدل کاری ما</a></li>
+          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
+          <li><a href="/faq/">سؤالات متداول خرید عمده</a></li>
+          <li><a href="/contact/">تماس با آکای شاپ</a></li>
+          <li>
+            <a href={EXTERNAL_LINKS[2].href} target="_blank" rel="noopener noreferrer">
+              {EXTERNAL_LINKS[2].domain}
+            </a>
+            — {EXTERNAL_LINKS[2].context} (برای سفرهای کاری به ترکیه)
+          </li>
+          <li>
+            <a href={EXTERNAL_LINKS[4].href} target="_blank" rel="noopener noreferrer">
+              {EXTERNAL_LINKS[4].domain}
+            </a>
+            — {EXTERNAL_LINKS[4].context}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

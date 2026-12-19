@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'مقالات و راهنماهای آکای شاپ',
+  url: `${SITE.url}/articles/`,
+};
+
+const articles = [
+  {
+    href: '/articles/wholesale-guide-turkey/',
+    title: 'راهنمای خرید عمده لوازم آرایشی ترکیه',
+    text: 'هر آنچه پیش از اولین سفارش عمده از ترکیه باید بدانید؛ از حداقل تعداد و استعلام قیمت تا زمان تحویل.',
+  },
+  {
+    href: '/articles/turkish-brands-overview/',
+    title: 'معرفی برندهای آرایشی ترکیه',
+    text: 'شناخت برندهای پرطرفدار ترکیه و حوزه تخصصی هر کدام برای انتخاب سبد محصول فروشگاه شما.',
+  },
+  {
+    href: '/articles/skincare-selection-guide/',
+    title: 'راهنمای انتخاب محصولات مراقبت پوست',
+    text: 'گروه‌های اصلی اسکین‌کر و اینکه کدام گروه‌ها برای فروشگاه‌ها و سالن‌ها تقاضای بیشتری دارند.',
+  },
+  {
+    href: '/articles/authenticity-check/',
+    title: 'نکات بررسی اصالت محصولات آرایشی',
+    text: 'چک‌لیست عمومی بررسی اصالت محصولات آرایشی پیش از خرید عمده.',
+  },
+  {
+    href: '/articles/wholesale-for-stores/',
+    title: 'راهنمای سفارش عمده برای فروشگاه‌های آرایشی',
+    text: 'چگونه یک سفارش عمده منظم و قابل پیگیری برای فروشگاه یا سالن خود ثبت کنیم.',
+  },
+];
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>مقالات و راهنماهای خرید عمده</title>
+    <meta
+      name="description"
+      content="راهنماهای خرید عمده لوازم آرایشی ترکیه، معرفی برندها، انتخاب محصولات مراقبت پوست، بررسی اصالت و نکات سفارش عمده برای فروشگاه‌های آرایشی."
+    />
+    <link rel="canonical" href={`${SITE.url}/articles/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/articles/', label: 'مقالات' }]} title="مقالات" description="مقالات آکای شاپ" canonical={`${SITE.url}/articles/`} />
+
+  <section class="section">
+    <div class="container">
+      <h1>مقالات و راهنماهای آکای شاپ</h1>
+      <div class="grid grid-2">
+        {articles.map((a) => (
+          <article class="card">
+            <div class="card-body">
+              <h3><a href={a.href}>{a.title}</a></h3>
+              <p class="card-text">{a.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/brands/">برندهای قابل تأمین از ترکیه</a></li>
+          <li><a href="/categories/">دسته‌بندی محصولات</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

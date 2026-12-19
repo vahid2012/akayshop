@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { FAQS } from '../data/content';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  name: 'سؤالات متداول آکای شاپ',
+  url: `${SITE.url}/faq/`,
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>سؤالات متداول خرید عمده</title>
+    <meta
+      name="description"
+      content="پاسخ پرسش‌های رایج درباره خرید عمده محصولات آرایشی و بهداشتی ترکیه از آکای شاپ: حداقل سفارش، زمان تحویل، نحوه استعلام قیمت و شرایط پرداخت."
+    />
+    <link rel="canonical" href={`${SITE.url}/faq/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/faq/', label: 'سؤالات متداول' }]} title="سؤالات متداول" description="سؤالات متداول" canonical={`${SITE.url}/faq/`} />
+
+  <section class="section">
+    <div class="container">
+      <h1>سؤالات متداول خرید عمده</h1>
+      {FAQS.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/wholesale-order/">ثبت سفارش عمده</a></li>
+          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
+          <li><a href="/contact/">تماس با آکای شاپ</a></li>
+          <li><a href="/articles/wholesale-guide-turkey/">راهنمای خرید عمده لوازم آرایشی ترکیه</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

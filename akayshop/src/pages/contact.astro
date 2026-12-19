@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { EXTERNAL_LINKS } from '../data/external';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'تماس با آکای شاپ',
+  url: `${SITE.url}/contact/`,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>تماس با آکای شاپ</title>
+    <meta
+      name="description"
+      content="راه‌های ارتباطی آکای شاپ: واتساپ 09143403431، آقای آکای، نشانی ارومیه، خیابان آزادگان، خیابان تیلا، پلاک ۹. برای استعلام عمده محصولات ترکیه پیام دهید."
+    />
+    <link rel="canonical" href={`${SITE.url}/contact/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/contact/', label: 'تماس' }]} title="تماس" description="تماس با آکای شاپ" canonical={`${SITE.url}/contact/`} />
+
+  <section class="section">
+    <div class="container article-body">
+      <h1>تماس با آکای شاپ</h1>
+      <p>
+        برای استعلام قیمت، بررسی موجودی یا پیگیری سفارش عمده، از راه‌های زیر با ما در تماس
+        باشید. سریع‌ترین راه ارتباطی، واتساپ است.
+      </p>
+
+      <h2>واتساپ و موبایل</h2>
+      <p>
+        شخص رابط: {SITE.contactPerson}<br />
+        موبایل / واتساپ: <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"><span class="ltr-num">{SITE.whatsappNumberDisplay}</span></a>
+      </p>
+      <p>
+        <a class="btn btn-primary" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+          شروع گفتگو در واتساپ
+        </a>
+      </p>
+
+      <h2>نشانی</h2>
+      <p>{SITE.address}</p>
+
+      <h2>ساعات و نحوه پاسخ‌گویی</h2>
+      <p>
+        درخواست‌ها در ساعات کاری بررسی و پاسخ داده می‌شود. اگر فهرست محصولات مشخصی دارید، برای
+        سرعت بخشیدن به بررسی، آن را از طریق صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a> ارسال کنید تا پیام ساختاریافته‌ای شامل
+        محصولات و تعدادها در واتساپ آماده شود.
+      </p>
+
+      <h2>منابع مرتبط</h2>
+      <p>
+        برای رزرو سفرهای کاری یا شخصی به ترکیه و مقاصد دیگر،
+        <a href={EXTERNAL_LINKS[3].href} target="_blank" rel="noopener noreferrer">{EXTERNAL_LINKS[3].domain}</a>
+        سرویس رزرو هتل، تور و پرواز ارائه می‌دهد.
+      </p>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/about/">درباره آکای شاپ</a></li>
+          <li><a href="/faq/">سؤالات متداول</a></li>
+          <li><a href="/wholesale-order/">ثبت سفارش عمده</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

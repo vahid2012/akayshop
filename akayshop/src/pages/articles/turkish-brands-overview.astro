@@ -1,0 +1,92 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'معرفی برندهای آرایشی ترکیه',
+  url: `${SITE.url}/articles/turkish-brands-overview/`,
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>معرفی برندهای آرایشی ترکیه</title>
+    <meta
+      name="description"
+      content="معرفی برندهای آرایشی و بهداشتی ترکیه: گلدن رز، فلورمار، پاستل، فارماسی، د پیورست سالوشنز، مارودرم، بیوکسین و دیگر برندهای قابل تأمین برای فروشگاه‌های ایرانی."
+    />
+    <link rel="canonical" href={`${SITE.url}/articles/turkish-brands-overview/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[
+      { href: '/articles/', label: 'مقالات' },
+      { href: '/articles/turkish-brands-overview/', label: 'معرفی برندهای آرایشی ترکیه' },
+    ]}
+    title="معرفی برندهای آرایشی ترکیه"
+    description="معرفی برندهای ترکیه"
+    canonical={`${SITE.url}/articles/turkish-brands-overview/`}
+  />
+
+  <article class="section">
+    <div class="container article-body">
+      <h1>معرفی برندهای آرایشی ترکیه</h1>
+      <p>
+        برندهای ترکیه در دو گروه اصلی قرار می‌گیرند: برندهای آرایشی (میکاپ) و برندهای مراقبت از
+        پوست و مو. شناخت حوزه تخصصی هر برند به شما کمک می‌کند سبد محصول متناسب با مشتریان
+        فروشگاه خود انتخاب کنید.
+      </p>
+
+      <h2>برندهای آرایشی</h2>
+      <p>
+        <a href="/brands/golden-rose/">گلدن رز</a>، <a href="/brands/flormar/">فلورمار</a>،
+        <a href="/brands/pastel/">پاستل</a>، <a href="/brands/gabrini/">گابرینی</a> و
+        <a href="/brands/note-cosmetics/">نوت کاسمتیکس</a> برندهای شناخته‌شده آرایشی ترکیه هستند
+        که محصولات لب، آرایش چشم و صورت ارائه می‌دهند. این گروه معمولاً بیشترین تقاضا را در
+        <a href="/categories/lip-products/">محصولات لب</a> و
+        <a href="/categories/mascara-eye-makeup/">ریمل و آرایش چشم</a> دارند.
+      </p>
+
+      <h2>برندهای مراقبت پوست</h2>
+      <p>
+        <a href="/brands/the-purest-solutions/">د پیورست سالوشنز</a>،
+        <a href="/brands/maruderm/">مارودرم</a>، <a href="/brands/dermoskin/">درموسکین</a> و
+        <a href="/brands/cosmed/">کازمد</a> در گروه اسکین‌کر فعالیت می‌کنند؛ از
+        <a href="/categories/serums-moisturizers/">سرم و مرطوب‌کننده</a> تا
+        <a href="/categories/sunscreen/">ضدآفتاب</a>. راهنمای انتخاب این گروه را در مقاله
+        <a href="/articles/skincare-selection-guide/">راهنمای انتخاب محصولات مراقبت پوست</a>
+        بخوانید.
+      </p>
+
+      <h2>برندهای مو و بدن</h2>
+      <p>
+        <a href="/brands/bioxcin/">بیوکسین</a> برند شناخته‌شده
+        <a href="/categories/hair-care/">مراقبت از مو</a> است و
+        <a href="/brands/farmasi/">فارماسی</a> سبدی ترکیبی از آرایشی، اسکین‌کر و
+        <a href="/categories/personal-hygiene/">بهداشت شخصی</a> دارد.
+      </p>
+
+      <h2>نکته درباره کشور ساخت</h2>
+      <p>
+        کشورِ برند لزوماً کشورِ ساخت همه محصولات آن نیست. برخی کدهای محصول در کشورهای دیگری
+        تولید می‌شوند. پیش از سفارش، کشور ساخت هر محصول را در زمان استعلام از ما بپرسید تا
+        اطلاعات دقیق اعلام شود.
+      </p>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/brands/">فهرست کامل برندها</a></li>
+          <li><a href="/articles/wholesale-guide-turkey/">راهنمای خرید عمده لوازم آرایشی ترکیه</a></li>
+          <li><a href="/wholesale-order/">ثبت سفارش عمده</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,92 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'راهنمای سفارش عمده برای فروشگاه‌های آرایشی',
+  url: `${SITE.url}/articles/wholesale-for-stores/`,
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>راهنمای سفارش عمده برای فروشگاه‌های آرایشی</title>
+    <meta
+      name="description"
+      content="راهنمای ثبت سفارش عمده محصولات آرایشی برای فروشگاه‌ها و سالن‌های زیبایی: ساخت فهرست خرید، تعیین تعداد، استعلام قیمت و پیگیری سفارش از ترکیه."
+    />
+    <link rel="canonical" href={`${SITE.url}/articles/wholesale-for-stores/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[
+      { href: '/articles/', label: 'مقالات' },
+      { href: '/articles/wholesale-for-stores/', label: 'راهنمای سفارش عمده برای فروشگاه‌های آرایشی' },
+    ]}
+    title="راهنمای سفارش عمده برای فروشگاه‌های آرایشی"
+    description="سفارش عمده برای فروشگاه‌ها"
+    canonical={`${SITE.url}/articles/wholesale-for-stores/`}
+  />
+
+  <article class="section">
+    <div class="container article-body">
+      <h1>راهنمای سفارش عمده برای فروشگاه‌های آرایشی</h1>
+      <p>
+        اگر فروشگاه آرایشی، سالن زیبایی یا کسب‌وکار پخش دارید، یک سفارش عمده منظم به شما کمک
+        می‌کند سرمایه خود را هوشمندانه بین گروه‌های مختلف تقسیم کنید.
+      </p>
+
+      <h2>۱. سبد محصول را متنوع و متعادل بسازید</h2>
+      <p>
+        به‌جای تمرکز روی یک گروه، از چند دسته استفاده کنید: مثلاً
+        <a href="/categories/lip-products/">محصولات لب</a> و
+        <a href="/categories/face-powder-blush/">پودر صورت و رژگونه</a> برای فروش روزمره، به
+        همراه <a href="/categories/skincare/">مراقبت از پوست</a> برای مشتریان وفادارتر.
+      </p>
+
+      <h2>۲. فهرست دقیق محصولات را آماده کنید</h2>
+      <p>
+        نام برند، گروه محصول و تعداد موردنیاز (حداقل ۵ عدد از هر محصول) را مشخص کنید. این کار
+        باعث می‌شود استعلام سریع‌تر و پاسخ دقیق‌تر باشد. فهرست خود را در صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a> وارد کنید.
+      </p>
+
+      <h2>۳. قیمت و موجودی را استعلام کنید</h2>
+      <p>
+        قیمت‌ها ثابت و آنلاین نیستند؛ پس از ارسال فهرست، قیمت و موجودی از ترکیه استعلام و از
+        طریق واتساپ اعلام می‌شود. توضیح کامل فرایند در صفحه
+        <a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a> آمده است.
+      </p>
+
+      <h2>۴. سفارش را تأیید و پیگیری کنید</h2>
+      <p>
+        پس از توافق بر قیمت و شرایط، سفارش نهایی می‌شود و تحویل تقریبی ۷ تا ۱۰ روز کاری از
+        ترکیه آغاز می‌گردد. پیگیری از طریق ارتباط مستقیم در واتساپ انجام می‌شود.
+      </p>
+
+      <h2>۵. واردات و تجارت را جدی‌تر دنبال کنید</h2>
+      <p>
+        اگر حجم خرید شما به سطح واردات منظم می‌رسد، منابع تخصصی‌تری هم مفید خواهند بود؛ مثلاً
+        <a href="https://mrexporter.ir/" target="_blank" rel="noopener noreferrer">Mrexporter.ir</a>
+        پلتفرمی برای تأمین و صادرات انواع محصولات از ایران به خریداران بین‌المللی است و دید
+        گسترده‌تری از تجارت منطقه به شما می‌دهد.
+      </p>
+
+      <div class="related-box">
+        <h2>مطالب مرتبط</h2>
+        <ul>
+          <li><a href="/articles/wholesale-guide-turkey/">راهنمای خرید عمده لوازم آرایشی ترکیه</a></li>
+          <li><a href="/articles/turkish-brands-overview/">معرفی برندهای آرایشی ترکیه</a></li>
+          <li><a href="/categories/">دسته‌بندی محصولات</a></li>
+          <li><a href="/wholesale-order/">ثبت سفارش عمده</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>

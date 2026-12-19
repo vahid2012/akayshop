@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Card from '../../components/Card.astro';
+import { BRANDS, getBrandImage } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'برندهای آرایشی و بهداشتی ترکیه',
+  url: `${SITE.url}/brands/`,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>برندهای آرایشی و بهداشتی ترکیه</title>
+    <meta
+      name="description"
+      content="فهرست برندهای قابل تأمین آکای شاپ از ترکیه: گلدن رز، فلورمار، پاستل، فارماسی، د پیورست سالوشنز، مارودرم، کازمد، درموسکین، بیوکسین، گابرینی و نوت."
+    />
+    <link rel="canonical" href={`${SITE.url}/brands/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs items={[{ href: '/brands/', label: 'برندها' }]} title="برندها" description="فهرست برندها" canonical={`${SITE.url}/brands/`} />
+
+  <section class="section">
+    <div class="container">
+      <h1>برندهای آرایشی و بهداشتی ترکیه</h1>
+      <p>
+        آکای شاپ امکان استعلام و تأمین عمده محصولات برندهای شناخته‌شده ترکیه را برای کسب‌وکارها
+        فراهم می‌کند. برای هر برند، حداقل سفارش ۵ عدد از هر محصول است و قیمت و موجودی پس از
+        بررسی از طریق واتساپ اعلام می‌شود. برای شروع، صفحه
+        <a href="/wholesale-order/">راهنمای ثبت سفارش عمده</a> را ببینید.
+      </p>
+      <div class="grid grid-3">
+        {BRANDS.map((b) => {
+          const img = getBrandImage(b.slug);
+          return (
+            <Card
+              href={`/brands/${b.slug}/`}
+              title={`${b.name} — ${b.namePersian}`}
+              text={b.description[0].slice(0, 110) + '…'}
+              image={img.image}
+              imageAlt={img.imageAlt}
+              meta={`حوزه: ${b.focus} — کشور برند: ${b.origin}`}
+            />
+          );
+        })}
+      </div>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/categories/">همه دسته‌بندی‌های محصولات</a></li>
+          <li><a href="/articles/turkish-brands-overview/">معرفی برندهای آرایشی ترکیه</a></li>
+          <li><a href="/wholesale-order/">ثبت درخواست عمده</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

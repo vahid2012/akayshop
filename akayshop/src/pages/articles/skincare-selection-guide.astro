@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'راهنمای انتخاب محصولات مراقبت پوست',
+  url: `${SITE.url}/articles/skincare-selection-guide/`,
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>راهنمای انتخاب محصولات مراقبت پوست</title>
+    <meta
+      name="description"
+      content="راهنمای انتخاب محصولات مراقبت پوست برای فروشگاه‌ها و سالن‌های زیبایی: گروه‌های اصلی اسکین‌کر، پرمخاطب‌ترین دسته‌ها و نکات سفارش عمده محصولات مراقبت پوست ترکیه."
+    />
+    <link rel="canonical" href={`${SITE.url}/articles/skincare-selection-guide/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[
+      { href: '/articles/', label: 'مقالات' },
+      { href: '/articles/skincare-selection-guide/', label: 'راهنمای انتخاب محصولات مراقبت پوست' },
+    ]}
+    title="راهنمای انتخاب محصولات مراقبت پوست"
+    description="راهنمای اسکین‌کر"
+    canonical={`${SITE.url}/articles/skincare-selection-guide/`}
+  />
+
+  <article class="section">
+    <div class="container article-body">
+      <h1>راهنمای انتخاب محصولات مراقبت پوست</h1>
+      <p>
+        محصولات مراقبت پوست ترکیه یکی از پرتقاضاترین گروه‌ها در سفارش‌های عمده است. انتخاب درست
+        گروه‌های محصولی، سبد فروشگاه شما را متناسب با نیاز مشتریان می‌کند.
+      </p>
+
+      <h2>گروه‌های اصلی اسکین‌کر</h2>
+      <ul>
+        <li>
+          <a href="/categories/cleansers/">پاک‌کننده و شوینده صورت</a> — نقطه شروع روتین پوست و
+          همیشه‌پرفروش در فروشگاه‌ها.
+        </li>
+        <li>
+          <a href="/categories/serums-moisturizers/">سرم و مرطوب‌کننده</a> — گروهی با تنوع بالا و
+          تقاضای مستمر در میان مشتریان سالن‌ها.
+        </li>
+        <li>
+          <a href="/categories/sunscreen/">ضدآفتاب</a> — محصولی فصلی اما ضروری که در همه ماه‌های
+          سال خریداری می‌شود.
+        </li>
+        <li>
+          <a href="/categories/skincare/">مراقبت عمومی از پوست</a> — کرم‌ها و محصولات تکمیلی
+          روتین.
+        </li>
+      </ul>
+
+      <h2>برندهای فعال در اسکین‌کر ترکیه</h2>
+      <p>
+        برای این گروه می‌توانید از برندهایی مانند
+        <a href="/brands/the-purest-solutions/">د پیورست سالوشنز</a>،
+        <a href="/brands/maruderm/">مارودرم</a>، <a href="/brands/dermoskin/">درموسکین</a> و
+        <a href="/brands/cosmed/">کازمد</a> درخواست دهید. مقایسه همه برندها در صفحه
+        <a href="/brands/">برندهای آکای شاپ</a> انجام می‌شود.
+      </p>
+
+      <h2>نکات سفارش عمده</h2>
+      <p>
+        حداقل سفارش ۵ عدد از هر محصول است و قیمت و موجودی پس از استعلام از ترکیه اعلام می‌شود.
+        اگر فروشگاه تازه‌ای راه‌اندازی می‌کنید، ابتدا مقاله
+        <a href="/articles/wholesale-for-stores/">راهنمای سفارش عمده برای فروشگاه‌های آرایشی</a>
+        را بخوانید و سپس فهرست خود را در صفحه
+        <a href="/wholesale-order/">ثبت سفارش عمده</a> ارسال کنید.
+      </p>
+
+      <div class="callout">
+        توصیه‌های این مقاله عمومی است و جایگزین مشاوره تخصصی پوست نیست. برای توصیه درمانی،
+        متخصص پوست مشورت کنید.
+      </div>
+
+      <div class="related-box">
+        <h2>مطالب مرتبط</h2>
+        <ul>
+          <li><a href="/articles/authenticity-check/">نکات بررسی اصالت محصولات آرایشی</a></li>
+          <li><a href="/categories/skincare/">دسته مراقبت از پوست</a></li>
+          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>

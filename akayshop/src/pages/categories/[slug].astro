@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { CATEGORIES, getCategory } from '../../data/categories';
+import { getBrand } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+
+const { category } = Astro.props;
+const catBrands = category.brands.map(getBrand).filter(Boolean);
+const relatedCats = CATEGORIES.filter((c) => c.slug !== category.slug && c.group === category.group).slice(0, 3);
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: category.name,
+  url: `${SITE.url}/categories/${category.slug}/`,
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>خرید عمده {category.name} از برندهای ترکیه</title>
+    <meta name="description" content={category.description} />
+    <link rel="canonical" href={`${SITE.url}/categories/${category.slug}/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[
+      { href: '/categories/', label: 'دسته‌بندی محصولات' },
+      { href: `/categories/${category.slug}/`, label: category.name },
+    ]}
+    title={category.name}
+    description={category.name}
+    canonical={`${SITE.url}/categories/${category.slug}/`}
+  />
+
+  <section class="section">
+    <div class="container">
+      <h1>خرید عمده {category.name} از برندهای ترکیه</h1>
+      <p>{category.description}</p>
+      <p>
+        آکای شاپ این گروه محصولی را از برندهای ترکیه تأمین می‌کند. برای ثبت فهرست محصولات و
+        استعلام قیمت و موجودی، صفحه <a href="/wholesale-order/">ثبت سفارش عمده</a> را ببینید؛
+        حداقل سفارش ۵ عدد از هر محصول است.
+      </p>
+
+      <h2>برندهای فعال در این گروه</h2>
+      <p>
+        این محصولات را می‌توانید از برندهای زیر درخواست دهید. معرفی کامل هر برند در صفحه
+        <a href="/brands/">برندهای آکای شاپ</a> آمده است.
+      </p>
+      <ul>
+        {catBrands.map((b) => (
+          <li><a href={`/brands/${b!.slug}/`}>{b!.name} ({b!.namePersian})</a></li>
+        ))}
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/wholesale-order/">ثبت درخواست عمده {category.name}</a>
+        <a class="btn btn-outline" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+          استعلام قیمت در واتساپ
+        </a>
+      </div>
+
+      <h2>گروه‌های هم‌خانواده</h2>
+      <ul>
+        {relatedCats.map((c) => (
+          <li><a href={`/categories/${c.slug}/`}>{c.name}</a></li>
+        ))}
+      </ul>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/articles/skincare-selection-guide/">راهنمای انتخاب محصولات مراقبت پوست</a></li>
+          <li><a href="/articles/authenticity-check/">نکات بررسی اصالت محصولات آرایشی</a></li>
+          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
+          <li><a href="/">صفحه اصلی آکای شاپ</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BRANDS, getBrand, getBrandImage } from '../../data/brands';
+import { CATEGORIES } from '../../data/categories';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((b) => ({ params: { slug: b.slug }, props: { brand: b } }));
+}
+
+const { brand } = Astro.props;
+const brandImage = getBrandImage(brand.slug);
+const brandCats = CATEGORIES.filter((c) => c.brands.includes(brand.slug));
+const related = brand.relatedSlugs.map(getBrand).filter(Boolean);
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `محصولات ${brand.name}`,
+  url: `${SITE.url}/brands/${brand.slug}/`,
+  about: { '@type': 'Brand', name: brand.name },
+};
+---
+
+<Layout>
+  <fragment slot="head">
+    <title>خرید عمده محصولات {brand.namePersian} ({brand.name})</title>
+    <meta
+      name="description"
+      content={`تأمین عمده محصولات ${brand.namePersian} (${brand.name}) از ترکیه برای فروشگاه‌های آرایشی و سالن‌های زیبایی. حداقل سفارش ۵ عدد از هر محصول؛ استعلام قیمت و موجودی از طریق واتساپ.`}
+    />
+    <link rel="canonical" href={`${SITE.url}/brands/${brand.slug}/`} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  </fragment>
+
+  <Breadcrumbs
+    items={[{ href: '/brands/', label: 'برندها' }, { href: `/brands/${brand.slug}/`, label: brand.namePersian }]}
+    title={brand.namePersian}
+    description={`صفحه برند ${brand.namePersian}`}
+    canonical={`${SITE.url}/brands/${brand.slug}/`}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center;">
+        <div>
+          <h1>خرید عمده محصولات {brand.namePersian} ({brand.name})</h1>
+          {brand.description.map((p) => <p>{p}</p>)}
+          <p class="card-meta">
+            کشور برند: {brand.origin} — حوزه اصلی: {brand.focus} — حداقل سفارش: ۵ عدد از هر محصول
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/wholesale-order/">ثبت درخواست عمده {brand.namePersian}</a>
+            <a class="btn btn-outline" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+              استعلام قیمت در واتساپ
+            </a>
+          </div>
+        </div>
+        <div class="card-media" style="border-radius:12px;overflow:hidden;">
+          <img src={brandImage.image} alt={brandImage.imageAlt} loading="eager" width="800" height="600" />
+        </div>
+      </div>
+
+      <h2>دسته‌بندی‌های مرتبط با {brand.namePersian}</h2>
+      <p>
+        محصولات این برند را می‌توانید در دسته‌بندی‌های زیر بررسی کنید. فهرست کامل گروه‌ها در صفحه
+        <a href="/categories/">دسته‌بندی محصولات</a> موجود است.
+      </p>
+      <ul>
+        {brandCats.map((c) => (
+          <li><a href={`/categories/${c.slug}/`}>{c.name}</a></li>
+        ))}
+      </ul>
+
+      <h2>برندهای مرتبط</h2>
+      <p>
+        اگر به دنبال گزینه‌های دیگری در همین حوزه هستید، این برندها را هم ببینید؛ مقایسه کامل در
+        صفحه <a href="/brands/">همه برندها</a>.
+      </p>
+      <ul>
+        {related.map((r) => (
+          <li><a href={`/brands/${r!.slug}/`}>{r!.name} ({r!.namePersian})</a></li>
+        ))}
+      </ul>
+
+      <div class="related-box">
+        <h2>لینک‌های مرتبط</h2>
+        <ul>
+          <li><a href="/wholesale-order/">راهنمای ثبت سفارش عمده</a></li>
+          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
+          <li><a href="/articles/turkish-brands-overview/">معرفی برندهای آرایشی ترکیه</a></li>
+          <li><a href="/">صفحه اصلی آکای شاپ</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

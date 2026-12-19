@@ -1,0 +1,29 @@
+---
+import { SITE, OG_IMAGE } from '../data/site';
+
+type Props = {
+  title: string;
+  description: string;
+  canonical: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown>[];
+};
+
+const { title, description, canonical, ogType = 'website', jsonLd = [] } = Astro.props;
+const fullTitle = title === SITE.slogan ? title : `${title} | ${SITE.name}`;
+---
+
+<link rel="canonical" href={canonical} />
+<meta name="description" content={description} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:image" content={OG_IMAGE} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={OG_IMAGE} />
+{jsonLd.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
