@@ -7,12 +7,25 @@ import { CATEGORIES } from '../data/categories';
 import { ORDER_STEPS } from '../data/content';
 import { EXTERNAL_LINKS } from '../data/external';
 
+const canonicalUrl = `${SITE.url.replace(/\/+$/, '')}/`;
+
+const metaTitle = 'خرید عمده لوازم آرایشی ترکیه | آکای شاپ';
+
+const metaDescription =
+  'تأمین عمده لوازم آرایشی و بهداشتی اورجینال ترکیه برای فروشگاه‌ها و سالن‌های زیبایی. استعلام قیمت گلدن رز، فلورمار، پاستل و فارماسی با حداقل سفارش ۵ عدد از هر محصول.';
+
 const pageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: SITE.slogan,
-  url: SITE.url,
-  description: SITE.description,
+  name: metaTitle,
+  description: metaDescription,
+  url: canonicalUrl,
+  inLanguage: 'fa-IR',
+  isPartOf: {
+    '@type': 'WebSite',
+    url: canonicalUrl,
+    name: 'آکای شاپ',
+  },
 };
 
 const brandImages = BRANDS.map((b) => ({
@@ -26,24 +39,30 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
 <Layout>
   <fragment slot="head">
-    <title>{SITE.slogan}</title>
-    <meta
-      name="description"
-      content="خرید عمده لوازم آرایشی و بهداشتی اورجینال ترکیه از آکای شاپ. تأمین برندهای گلدن رز، فلورمار، پاستل و فارماسی با حداقل سفارش ۵ عدد از هر محصول."
-    />
-    <link rel="canonical" href={SITE.url + '/'} />
-    <meta property="og:title" content={SITE.slogan} />
-    <meta property="og:description" content={SITE.description} />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={SITE.url + '/'} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="fa_IR" />
-    <meta name="theme-color" content="#641c38" />
+    <meta property="og:site_name" content="آکای شاپ" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+
     <script type="application/ld+json" set:html={JSON.stringify(pageJsonLd)} />
   </fragment>
 
   <!-- HERO -->
   <section class="shop-hero">
     <div class="hero-pattern"></div>
+
     <div class="container hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow">
@@ -52,7 +71,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
         </div>
 
         <h1>
-          تأمین عمده لوازم آرایشی
+          خرید عمده لوازم آرایشی
           <span>اورجینال ترکیه</span>
           برای کسب‌وکار شما
         </h1>
@@ -68,6 +87,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
             درخواست خرید عمده
             <span>←</span>
           </a>
+
           <a href="/brands/" class="hero-btn hero-btn-secondary">
             مشاهده برندها
           </a>
@@ -78,7 +98,9 @@ const whatsappUrl = 'https://wa.me/989143403431';
             <strong>۵ عدد</strong>
             <span>حداقل سفارش هر محصول</span>
           </div>
+
           <div class="trust-divider"></div>
+
           <div class="trust-item">
             <strong>۷ تا ۱۰ روز کاری</strong>
             <span>زمان تقریبی تحویل</span>
@@ -88,23 +110,28 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
       <div class="hero-visual">
         <div class="visual-backdrop"></div>
+
         <div class="visual-label">
           <span class="visual-label-icon">✦</span>
           <span>BEAUTY FROM TURKEY</span>
         </div>
+
         <div class="visual-main">
           <div class="visual-orbit orbit-one"></div>
           <div class="visual-orbit orbit-two"></div>
+
           <div class="visual-center">
             <span class="visual-brand">AKAY</span>
             <span class="visual-brand-sub">BEAUTY WHOLESALE</span>
             <span class="visual-star">✦</span>
           </div>
         </div>
+
         <div class="floating-note note-top">
           <span class="note-icon">✧</span>
           <span>برندهای شناخته‌شده</span>
         </div>
+
         <div class="floating-note note-bottom">
           <span class="note-icon">✓</span>
           <span>سفارش عمده B2B</span>
@@ -123,6 +150,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
           <small>بررسی و استعلام محصولات</small>
         </div>
       </div>
+
       <div class="benefit">
         <span class="benefit-icon">▦</span>
         <div>
@@ -130,6 +158,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
           <small>ویژه فروشگاه‌ها و کسب‌وکارها</small>
         </div>
       </div>
+
       <div class="benefit">
         <span class="benefit-icon">01</span>
         <div>
@@ -137,6 +166,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
           <small>برای هر محصول به‌صورت مستقل</small>
         </div>
       </div>
+
       <div class="benefit">
         <span class="benefit-icon">↗</span>
         <div>
@@ -154,8 +184,11 @@ const whatsappUrl = 'https://wa.me/989143403431';
         <div>
           <span class="section-kicker">OUR BRANDS</span>
           <h2>برندهای آرایشی و بهداشتی</h2>
-          <p>برندهای قابل بررسی و تأمین برای سفارش‌های عمده شما</p>
+          <p>
+            برندهای قابل بررسی و تأمین برای سفارش‌های عمده شما
+          </p>
         </div>
+
         <a href="/brands/" class="view-all">
           همه برندها <span>←</span>
         </a>
@@ -174,6 +207,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
               )}
               <span class="brand-arrow">↗</span>
             </div>
+
             <div class="brand-info">
               <strong>{b.name}</strong>
               <span>{b.namePersian}</span>
@@ -194,6 +228,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
           <h2>دسته‌بندی محصولات</h2>
           <p>گروه محصولات موردنیاز کسب‌وکار خود را انتخاب کنید</p>
         </div>
+
         <a href="/categories/" class="view-all">
           همه دسته‌بندی‌ها <span>←</span>
         </a>
@@ -210,15 +245,18 @@ const whatsappUrl = 'https://wa.me/989143403431';
                   loading="lazy"
                 />
               )}
+
               <span class="category-number">
                 {String(index + 1).padStart(2, '0')}
               </span>
             </div>
+
             <div class="category-info">
               <div>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
               </div>
+
               <span class="category-arrow">←</span>
             </div>
           </a>
@@ -231,24 +269,41 @@ const whatsappUrl = 'https://wa.me/989143403431';
   <section class="wholesale-banner">
     <div class="container wholesale-inner">
       <div class="wholesale-copy">
-        <span class="section-kicker light-kicker">B2B WHOLESALE SERVICE</span>
-        <h2>برای کسب‌وکار خود<br />هوشمندانه تأمین کنید</h2>
+        <span class="section-kicker light-kicker">
+          B2B WHOLESALE SERVICE
+        </span>
+
+        <h2>
+          برای کسب‌وکار خود
+          <br />
+          هوشمندانه تأمین کنید
+        </h2>
+
         <p>
           فهرست محصولات و برندهای موردنیاز خود را برای آکای شاپ ارسال کنید.
           قیمت، موجودی و شرایط تأمین پس از بررسی سفارش به شما اعلام می‌شود.
         </p>
+
         <div class="wholesale-actions">
           <a href="/wholesale-order/" class="wholesale-btn">
             ثبت درخواست عمده <span>←</span>
           </a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="wholesale-whatsapp">
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wholesale-whatsapp"
+          >
             گفت‌وگو در واتساپ
           </a>
         </div>
       </div>
+
       <div class="wholesale-decoration">
         <div class="deco-circle deco-one"></div>
         <div class="deco-circle deco-two"></div>
+
         <div class="deco-text">
           <span>AKAY</span>
           <small>WHOLESALE BEAUTY</small>
@@ -272,7 +327,10 @@ const whatsappUrl = 'https://wa.me/989143403431';
       <div class="order-steps">
         {ORDER_STEPS.map((s, index) => (
           <div class="order-step">
-            <div class="step-number">{String(index + 1).padStart(2, '0')}</div>
+            <div class="step-number">
+              {String(index + 1).padStart(2, '0')}
+            </div>
+
             <div class="step-line"></div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -282,10 +340,12 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
       <div class="delivery-note">
         <span class="delivery-icon">◷</span>
+
         <p>
           زمان تحویل اعلام‌شده حدود ۷ تا ۱۰ روز کاری از ترکیه است و پس از تأیید سفارش،
           شرایط تأمین و ارسال نهایی مشخص می‌شود.
         </p>
+
         <a href="/delivery/">جزئیات تحویل ←</a>
       </div>
     </div>
@@ -300,6 +360,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
           <h2>راهنمای خرید و شناخت برندها</h2>
           <p>اطلاعات کاربردی برای تصمیم‌گیری بهتر در خرید عمده</p>
         </div>
+
         <a href="/articles/" class="view-all">
           همه مقالات <span>←</span>
         </a>
@@ -311,10 +372,16 @@ const whatsappUrl = 'https://wa.me/989143403431';
             <span>WHOLESALE</span>
             <b>01</b>
           </div>
+
           <div class="article-content">
             <span class="article-tag">راهنمای خرید عمده</span>
+
             <h3>راهنمای خرید عمده لوازم آرایشی از ترکیه</h3>
-            <p>حداقل سفارش، استعلام قیمت، شرایط تأمین و نکاتی که پیش از ثبت سفارش باید بدانید.</p>
+
+            <p>
+              حداقل سفارش، استعلام قیمت، شرایط تأمین و نکاتی که پیش از ثبت سفارش باید بدانید.
+            </p>
+
             <span class="article-link">مطالعه مقاله ←</span>
           </div>
         </a>
@@ -324,10 +391,16 @@ const whatsappUrl = 'https://wa.me/989143403431';
             <span>BEAUTY BRANDS</span>
             <b>02</b>
           </div>
+
           <div class="article-content">
             <span class="article-tag">معرفی برندها</span>
+
             <h3>معرفی برندهای آرایشی و بهداشتی ترکیه</h3>
-            <p>آشنایی با برندهای گلدن رز، فلورمار، پاستل، فارماسی و سایر نام‌های شناخته‌شده.</p>
+
+            <p>
+              آشنایی با برندهای گلدن رز، فلورمار، پاستل، فارماسی و سایر نام‌های شناخته‌شده.
+            </p>
+
             <span class="article-link">مطالعه مقاله ←</span>
           </div>
         </a>
@@ -342,17 +415,31 @@ const whatsappUrl = 'https://wa.me/989143403431';
         <div>
           <span class="section-kicker">AKAY SHOP</span>
           <h2>اطلاعات و راه‌های ارتباطی</h2>
-          <p>برای آشنایی با شرایط فعالیت و نحوه همکاری، از بخش‌های زیر بازدید کنید.</p>
+
+          <p>
+            برای آشنایی با شرایط فعالیت و نحوه همکاری، از بخش‌های زیر بازدید کنید.
+          </p>
         </div>
+
         <div class="related-links">
           <a href="/about/">درباره ما <span>↗</span></a>
           <a href="/delivery/">شرایط تحویل <span>↗</span></a>
           <a href="/faq/">سؤالات متداول <span>↗</span></a>
           <a href="/contact/">تماس با ما <span>↗</span></a>
-          <a href={EXTERNAL_LINKS[2].href} target="_blank" rel="noopener noreferrer">
+
+          <a
+            href={EXTERNAL_LINKS[2].href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {EXTERNAL_LINKS[2].domain} <span>↗</span>
           </a>
-          <a href={EXTERNAL_LINKS[4].href} target="_blank" rel="noopener noreferrer">
+
+          <a
+            href={EXTERNAL_LINKS[4].href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {EXTERNAL_LINKS[4].domain} <span>↗</span>
           </a>
         </div>
@@ -404,11 +491,11 @@ const whatsappUrl = 'https://wa.me/989143403431';
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    padding: 9px 15px;
+    padding: 10px 16px;
     border: 1px solid #ffffff35;
     border-radius: 30px;
     color: #f5d9c2;
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 24px;
     background: #ffffff0d;
   }
@@ -422,7 +509,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
   }
 
   .hero-content h1 {
-    font-size: clamp(30px, 4vw, 49px);
+    font-size: clamp(34px, 4vw, 52px);
     line-height: 1.65;
     font-weight: 900;
     margin: 0 0 17px;
@@ -437,8 +524,8 @@ const whatsappUrl = 'https://wa.me/989143403431';
   .hero-description {
     max-width: 600px;
     color: #f5e8ec;
-    font-size: 15px;
-    line-height: 2.2;
+    font-size: 17px;
+    line-height: 2.15;
     margin: 0 0 28px;
   }
 
@@ -454,11 +541,11 @@ const whatsappUrl = 'https://wa.me/989143403431';
     justify-content: center;
     align-items: center;
     gap: 15px;
-    min-height: 50px;
+    min-height: 52px;
     padding: 0 23px;
     border-radius: 9px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 800;
     transition: .25s ease;
   }
@@ -488,10 +575,27 @@ const whatsappUrl = 'https://wa.me/989143403431';
     gap: 24px;
   }
 
-  .trust-item { display: flex; flex-direction: column; gap: 5px; }
-  .trust-item strong { font-size: 17px; color: #f3d0a6; }
-  .trust-item span { font-size: 11px; color: #ead8df; }
-  .trust-divider { height: 35px; width: 1px; background: #ffffff45; }
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .trust-item strong {
+    font-size: 20px;
+    color: #f3d0a6;
+  }
+
+  .trust-item span {
+    font-size: 13px;
+    color: #ead8df;
+  }
+
+  .trust-divider {
+    height: 35px;
+    width: 1px;
+    background: #ffffff45;
+  }
 
   .hero-visual {
     position: relative;
@@ -544,8 +648,17 @@ const whatsappUrl = 'https://wa.me/989143403431';
     color: #f0c99e;
   }
 
-  .visual-brand-sub { font-size: 10px; letter-spacing: 4px; color: #fff; }
-  .visual-star { color: #f0c99e; font-size: 28px; margin-top: 12px; }
+  .visual-brand-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #fff;
+  }
+
+  .visual-star {
+    color: #f0c99e;
+    font-size: 28px;
+    margin-top: 12px;
+  }
 
   .visual-label, .floating-note {
     position: absolute;
@@ -558,7 +671,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
     border-radius: 12px;
     padding: 12px 15px;
     color: #fff;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .visual-label { top: 5px; right: 0; letter-spacing: 2px; }
@@ -588,6 +701,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
   }
 
   .benefit:last-child { border-left: 0; }
+
   .benefit-icon {
     display: grid;
     place-items: center;
@@ -601,11 +715,17 @@ const whatsappUrl = 'https://wa.me/989143403431';
     font-weight: 900;
   }
 
-  .benefit div { display: flex; flex-direction: column; gap: 5px; }
-  .benefit strong { font-size: 13px; color: #382631; }
-  .benefit small { font-size: 10px; color: #8a7c83; }
+  .benefit div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .benefit strong { font-size: 15px; color: #382631; }
+  .benefit small { font-size: 13px; color: #8a7c83; }
 
   .shop-section { padding: 78px 0; }
+
   .section-heading {
     display: flex;
     justify-content: space-between;
@@ -617,7 +737,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
   .section-kicker {
     display: block;
     color: #a36a73;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 900;
     letter-spacing: 2.5px;
     margin-bottom: 10px;
@@ -626,14 +746,14 @@ const whatsappUrl = 'https://wa.me/989143403431';
   .section-heading h2, .related-panel h2 {
     margin: 0 0 9px;
     color: #3b2631;
-    font-size: clamp(22px, 3vw, 29px);
+    font-size: clamp(24px, 3vw, 31px);
     font-weight: 900;
   }
 
   .section-heading p, .related-panel > div > p {
     margin: 0;
     color: #81757b;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 2;
   }
 
@@ -641,7 +761,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
     flex-shrink: 0;
     text-decoration: none;
     color: #742541;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     padding-bottom: 7px;
     border-bottom: 1px solid #d6a5b4;
@@ -710,12 +830,12 @@ const whatsappUrl = 'https://wa.me/989143403431';
     padding: 15px 16px 17px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
   }
 
-  .brand-info strong { font-size: 16px; color: #462333; }
-  .brand-info > span { font-size: 12px; color: #9c6578; }
-  .brand-info small { font-size: 11px; color: #8b8186; line-height: 1.8; }
+  .brand-info strong { font-size: 18px; color: #462333; }
+  .brand-info > span { font-size: 14px; color: #9c6578; }
+  .brand-info small { font-size: 13px; color: #8b8186; line-height: 1.9; }
 
   .category-section { background: #faf7f8; }
 
@@ -764,9 +884,9 @@ const whatsappUrl = 'https://wa.me/989143403431';
     right: 12px;
     color: #fff;
     background: #521a32cc;
-    padding: 5px 9px;
+    padding: 6px 10px;
     border-radius: 6px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
   }
 
@@ -779,16 +899,16 @@ const whatsappUrl = 'https://wa.me/989143403431';
   }
 
   .category-info h3 {
-    font-size: 14px;
+    font-size: 16px;
     margin: 0 0 7px;
     color: #432536;
   }
 
   .category-info p {
     margin: 0;
-    font-size: 10px;
+    font-size: 13px;
     color: #8a7c83;
-    line-height: 1.8;
+    line-height: 1.9;
   }
 
   .category-arrow {
@@ -824,8 +944,9 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
   .wholesale-copy { padding: 60px 0; }
   .light-kicker { color: #e6bd96; }
+
   .wholesale-copy h2 {
-    font-size: clamp(27px, 3.5vw, 39px);
+    font-size: clamp(29px, 3.5vw, 41px);
     line-height: 1.7;
     color: white;
     margin: 0 0 12px;
@@ -834,14 +955,15 @@ const whatsappUrl = 'https://wa.me/989143403431';
   .wholesale-copy p {
     max-width: 570px;
     color: #f0dfe5;
-    font-size: 13px;
+    font-size: 16px;
     line-height: 2.2;
     margin: 0 0 25px;
   }
 
   .wholesale-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
   .wholesale-btn, .wholesale-whatsapp {
-    min-height: 47px;
+    min-height: 49px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -849,7 +971,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
     padding: 0 20px;
     border-radius: 8px;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
   }
 
@@ -872,6 +994,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
   .deco-one { width: 260px; height: 260px; }
   .deco-two { width: 205px; height: 205px; border-style: dashed; }
+
   .deco-text {
     position: relative;
     display: flex;
@@ -881,7 +1004,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
   }
 
   .deco-text span { font-size: 58px; font-weight: 900; letter-spacing: 8px; }
-  .deco-text small { font-size: 9px; letter-spacing: 4px; color: white; }
+  .deco-text small { font-size: 10px; letter-spacing: 4px; color: white; }
   .deco-text b { margin-top: 15px; font-size: 26px; }
 
   .centered-heading { justify-content: center; text-align: center; }
@@ -911,6 +1034,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
     border-radius: 12px;
     font-weight: 900;
     margin-bottom: 20px;
+    font-size: 15px;
   }
 
   .step-line {
@@ -922,8 +1046,8 @@ const whatsappUrl = 'https://wa.me/989143403431';
     background: #ead8df;
   }
 
-  .order-step h3 { font-size: 14px; color: #432536; margin: 0 0 10px; }
-  .order-step p { font-size: 11px; color: #83777d; line-height: 2; margin: 0; }
+  .order-step h3 { font-size: 16px; color: #432536; margin: 0 0 10px; }
+  .order-step p { font-size: 14px; color: #83777d; line-height: 2.1; margin: 0; }
 
   .delivery-note {
     display: flex;
@@ -937,10 +1061,11 @@ const whatsappUrl = 'https://wa.me/989143403431';
   }
 
   .delivery-icon { font-size: 25px; color: #762642; }
-  .delivery-note p { flex: 1; margin: 0; font-size: 11px; line-height: 2; color: #74666d; }
-  .delivery-note a { color: #762642; text-decoration: none; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .delivery-note p { flex: 1; margin: 0; font-size: 14px; line-height: 2; color: #74666d; }
+  .delivery-note a { color: #762642; text-decoration: none; font-size: 14px; font-weight: 800; white-space: nowrap; }
 
   .articles-section { background: #faf7f8; }
+
   .articles-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -975,16 +1100,17 @@ const whatsappUrl = 'https://wa.me/989143403431';
   }
 
   .article-visual-two { background: linear-gradient(145deg, #8a5d69, #c99e9c); }
-  .article-visual span { font-size: 10px; letter-spacing: 2px; }
+  .article-visual span { font-size: 12px; letter-spacing: 2px; }
   .article-visual b { font-size: 54px; opacity: .65; }
 
   .article-content { padding: 20px; }
-  .article-tag { font-size: 10px; color: #a66c7e; font-weight: 800; }
-  .article-content h3 { font-size: 15px; line-height: 1.9; color: #442638; margin: 10px 0; }
-  .article-content p { font-size: 11px; line-height: 2; color: #83777d; margin: 0 0 15px; }
-  .article-link { color: #762642; font-size: 11px; font-weight: 900; }
+  .article-tag { font-size: 13px; color: #a66c7e; font-weight: 800; }
+  .article-content h3 { font-size: 17px; line-height: 1.9; color: #442638; margin: 10px 0; }
+  .article-content p { font-size: 14px; line-height: 2.1; color: #83777d; margin: 0 0 15px; }
+  .article-link { color: #762642; font-size: 13px; font-weight: 900; }
 
   .related-section { padding-top: 55px; padding-bottom: 65px; }
+
   .related-panel {
     display: grid;
     grid-template-columns: .85fr 1.15fr;
@@ -1011,7 +1137,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
     border-radius: 8px;
     text-decoration: none;
     color: #59404c;
-    font-size: 11px;
+    font-size: 14px;
     transition: .2s;
   }
 
@@ -1020,7 +1146,7 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
   @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr .75fr; gap: 15px; }
-    .hero-content h1 { font-size: 35px; }
+    .hero-content h1 { font-size: 37px; }
     .hero-visual { transform: scale(.85); }
     .benefits-grid { grid-template-columns: repeat(2, 1fr); }
     .benefit:nth-child(2) { border-left: 0; }
@@ -1032,67 +1158,95 @@ const whatsappUrl = 'https://wa.me/989143403431';
 
   @media (max-width: 600px) {
     :global(.container) { width: min(100% - 28px, 520px); }
+
     .shop-hero { padding: 52px 0 40px; }
     .hero-inner { grid-template-columns: 1fr; gap: 15px; }
-    .hero-content h1 { font-size: 30px; line-height: 1.7; }
-    .hero-description { font-size: 12px; line-height: 2.2; }
-    .hero-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .hero-btn { padding: 0 10px; font-size: 11px; min-height: 45px; }
+    .hero-content h1 { font-size: 32px; line-height: 1.7; }
+    .hero-description { font-size: 14px; line-height: 2.2; }
+
+    .hero-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .hero-btn { padding: 0 10px; font-size: 13px; min-height: 47px; }
     .hero-trust { gap: 15px; }
-    .trust-item strong { font-size: 13px; }
-    .trust-item span { font-size: 9px; }
-    .hero-visual { min-height: 265px; transform: scale(.8); margin: -15px 0; }
+    .trust-item strong { font-size: 16px; }
+    .trust-item span { font-size: 11px; }
+
+    .hero-visual {
+      min-height: 265px;
+      transform: scale(.8);
+      margin: -15px 0;
+    }
+
     .visual-main { width: 245px; height: 245px; }
     .visual-backdrop { width: 270px; height: 270px; }
     .note-top { left: 0; }
     .note-bottom { right: 0; }
+
     .benefits-grid { padding-block: 12px; }
     .benefit { justify-content: flex-start; padding: 12px 5px; gap: 8px; }
     .benefit-icon { width: 35px; height: 35px; font-size: 15px; }
-    .benefit strong { font-size: 10px; }
-    .benefit small { font-size: 9px; }
+    .benefit strong { font-size: 12px; }
+    .benefit small { font-size: 11px; }
+
     .shop-section { padding: 52px 0; }
     .section-heading { align-items: flex-start; }
-    .section-heading h2 { font-size: 21px; }
-    .section-heading p { font-size: 11px; }
-    .view-all { font-size: 10px; margin-top: 26px; }
+    .section-heading h2 { font-size: 23px; }
+    .section-heading p { font-size: 13px; }
+    .view-all { font-size: 12px; margin-top: 26px; }
+
     .brands-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .brand-image { height: 125px; padding: 12px; }
     .brand-info { padding: 12px; }
-    .brand-info strong { font-size: 14px; }
-    .brand-info > span { font-size: 10px; }
-    .brand-info small { font-size: 9px; }
+    .brand-info strong { font-size: 16px; }
+    .brand-info > span { font-size: 12px; }
+    .brand-info small { font-size: 11px; }
+
     .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .category-image { height: 125px; }
     .category-info { padding: 11px; }
-    .category-info h3 { font-size: 12px; }
-    .category-info p { font-size: 9px; }
+    .category-info h3 { font-size: 14px; }
+    .category-info p { font-size: 11px; }
     .category-arrow { width: 27px; height: 27px; }
+
     .wholesale-inner { grid-template-columns: 1fr; gap: 0; }
     .wholesale-copy { padding: 42px 0 15px; }
-    .wholesale-copy h2 { font-size: 27px; }
-    .wholesale-copy p { font-size: 11px; }
+    .wholesale-copy h2 { font-size: 29px; }
+    .wholesale-copy p { font-size: 13px; }
+    .wholesale-btn, .wholesale-whatsapp { font-size: 12px; }
     .wholesale-decoration { height: 190px; }
     .deco-one { width: 175px; height: 175px; }
     .deco-two { width: 140px; height: 140px; }
     .deco-text span { font-size: 43px; }
+
     .order-steps { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .order-step { padding: 14px 12px; }
     .step-line { display: none; }
-    .order-step h3 { font-size: 12px; }
-    .order-step p { font-size: 10px; }
+    .order-step h3 { font-size: 14px; }
+    .order-step p { font-size: 12px; }
+
     .delivery-note { flex-wrap: wrap; padding: 13px; }
-    .delivery-note p { flex-basis: calc(100% - 45px); }
-    .delivery-note a { margin-right: 39px; }
+    .delivery-note p { flex-basis: calc(100% - 45px); font-size: 12px; }
+    .delivery-note a { margin-right: 39px; font-size: 12px; }
+
     .article-card { grid-template-columns: .65fr 1.35fr; min-height: 190px; }
     .article-visual { padding: 13px; }
     .article-visual b { font-size: 40px; }
     .article-content { padding: 13px; }
-    .article-content h3 { font-size: 12px; }
-    .article-content p { font-size: 10px; }
-    .related-panel { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+    .article-content h3 { font-size: 14px; }
+    .article-content p { font-size: 12px; }
+
+    .related-panel {
+      grid-template-columns: 1fr;
+      padding: 20px;
+      gap: 20px;
+    }
+
     .related-links { grid-template-columns: 1fr 1fr; gap: 7px; }
-    .related-links a { font-size: 10px; padding: 11px 9px; }
+    .related-links a { font-size: 12px; padding: 11px 9px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1102,196 +1256,4 @@ const whatsappUrl = 'https://wa.me/989143403431';
       animation-duration: .01ms !important;
     }
   }
-
-  
-/* TYPOGRAPHY UPGRADE */
-
-.hero-eyebrow {
-  font-size: 14px;
-}
-
-.hero-description {
-  font-size: 17px;
-  line-height: 2.15;
-}
-
-.hero-btn {
-  font-size: 16px;
-}
-
-.trust-item strong {
-  font-size: 20px;
-}
-
-.trust-item span {
-  font-size: 13px;
-}
-
-.benefit strong {
-  font-size: 15px;
-}
-
-.benefit small {
-  font-size: 13px;
-}
-
-.section-heading p,
-.related-panel > div > p {
-  font-size: 15px;
-}
-
-.view-all {
-  font-size: 14px;
-}
-
-.brand-info strong {
-  font-size: 18px;
-}
-
-.brand-info > span {
-  font-size: 14px;
-}
-
-.brand-info small {
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.category-info h3 {
-  font-size: 16px;
-}
-
-.category-info p {
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.wholesale-copy p {
-  font-size: 16px;
-}
-
-.wholesale-btn,
-.wholesale-whatsapp {
-  font-size: 14px;
-}
-
-.order-step h3 {
-  font-size: 16px;
-}
-
-.order-step p {
-  font-size: 14px;
-  line-height: 2.1;
-}
-
-.delivery-note p,
-.delivery-note a {
-  font-size: 14px;
-}
-
-.article-tag,
-.article-link {
-  font-size: 13px;
-}
-
-.article-content h3 {
-  font-size: 17px;
-}
-
-.article-content p {
-  font-size: 14px;
-  line-height: 2.1;
-}
-
-.related-links a {
-  font-size: 14px;
-}
-
-@media (max-width: 600px) {
-  .hero-eyebrow {
-    font-size: 12px;
-  }
-
-  .hero-description {
-    font-size: 14px;
-  }
-
-  .hero-btn {
-    font-size: 13px;
-  }
-
-  .trust-item strong {
-    font-size: 15px;
-  }
-
-  .trust-item span {
-    font-size: 11px;
-  }
-
-  .benefit strong {
-    font-size: 12px;
-  }
-
-  .benefit small {
-    font-size: 11px;
-  }
-
-  .section-heading p {
-    font-size: 13px;
-  }
-
-  .view-all {
-    font-size: 12px;
-  }
-
-  .brand-info strong {
-    font-size: 16px;
-  }
-
-  .brand-info > span {
-    font-size: 12px;
-  }
-
-  .brand-info small {
-    font-size: 11px;
-  }
-
-  .category-info h3 {
-    font-size: 14px;
-  }
-
-  .category-info p {
-    font-size: 11px;
-  }
-
-  .wholesale-copy p {
-    font-size: 13px;
-  }
-
-  .order-step h3 {
-    font-size: 14px;
-  }
-
-  .order-step p {
-    font-size: 12px;
-  }
-
-  .delivery-note p,
-  .delivery-note a {
-    font-size: 12px;
-  }
-
-  .article-content h3 {
-    font-size: 14px;
-  }
-
-  .article-content p {
-    font-size: 12px;
-  }
-
-  .related-links a {
-    font-size: 12px;
-  }
-}
-
 </style>
