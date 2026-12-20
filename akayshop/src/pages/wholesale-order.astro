@@ -1,3 +1,4 @@
+
 ---
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -6,215 +7,1606 @@ import { BRANDS } from '../data/brands';
 import { CATEGORIES } from '../data/categories';
 import { ORDER_STEPS } from '../data/content';
 
-const productOptions = CATEGORIES.flatMap((c) =>
-  c.brands.map((b) => ({
-    value: `${b}::${c.slug}`,
-    label: `${CATEGORIES.find((x) => x.slug === c.slug)?.name} — ${BRANDS.find((x) => x.slug === b)?.name ?? b}`,
-  }))
+const pageTitle = 'ثبت سفارش عمده لوازم آرایشی و بهداشتی ترکیه | آکای شاپ';
+const pageDescription =
+  'درخواست خرید عمده محصولات آرایشی، زیبایی و بهداشتی اورجینال ترکیه از آکای شاپ. محصولات موردنظر، تعداد و مشخصات کسب‌وکار خود را ثبت کنید و قیمت و موجودی را از طریق واتساپ استعلام بگیرید. حداقل سفارش ۵ عدد از هر محصول.';
+
+const canonical = new URL('/wholesale-order/', SITE.url).toString();
+
+const productOptions = CATEGORIES.flatMap((category) =>
+  category.brands.map((brandSlug) => {
+    const brand = BRANDS.find((item) => item.slug === brandSlug);
+
+    return {
+      value: `${brandSlug}::${category.slug}`,
+      label: `${category.name} — ${brand?.name ?? brandSlug}`,
+      brand: brand?.name ?? brandSlug,
+      category: category.name,
+    };
+  })
 );
 
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'ثبت سفارش عمده',
-  url: `${SITE.url}/wholesale-order/`,
+  name: pageTitle,
+  description: pageDescription,
+  url: canonical,
+  inLanguage: 'fa-IR',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  about: {
+    '@type': 'Service',
+    name: 'ثبت درخواست خرید عمده محصولات آرایشی و بهداشتی ترکیه',
+    provider: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Iran',
+    },
+  },
 };
 ---
 
 <Layout>
   <fragment slot="head">
-    <title>ثبت سفارش عمده</title>
-    <meta
-      name="description"
-      content="ثبت درخواست عمده محصولات آرایشی و بهداشتی ترکیه: انتخاب محصولات، تعیین تعداد (حداقل ۵ عدد از هر محصول) و ارسال درخواست از طریق واتساپ به آکای شاپ."
-    />
-    <link rel="canonical" href={`${SITE.url}/wholesale-order/`} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
-  <Breadcrumbs items={[{ href: '/wholesale-order/', label: 'ثبت سفارش عمده' }]} title="ثبت سفارش عمده" description="ثبت سفارش عمده" canonical={`${SITE.url}/wholesale-order/`} />
+  <Breadcrumbs
+    items={[{ href: '/wholesale-order/', label: 'ثبت سفارش عمده' }]}
+    title="ثبت سفارش عمده"
+    description="ثبت درخواست خرید عمده محصولات آرایشی، زیبایی و بهداشتی ترکیه"
+    canonical={canonical}
+  />
 
-  <section class="section">
-    <div class="container">
-      <h1>راهنمای ثبت سفارش عمده</h1>
-      <p>
-        محصولات موردنیاز خود را انتخاب و برای هر محصول تعداد (حداقل ۵ عدد) وارد کنید. پس از
-        تکمیل اطلاعات، پیام واتساپ آماده می‌شود؛ ارسال نهایی پیام در واتساپ توسط شما انجام
-        می‌شود. قیمت و موجودی پس از بررسی فهرست شما اعلام می‌گردد.
-      </p>
+  <section class="order-page">
+    <div class="order-container">
 
-      <form id="order-form" class="order-form" novalidate>
-        <div class="grid grid-2">
-          <div class="field">
-            <label for="customer-name">نام و نام خانوادگی</label>
-            <input id="customer-name" name="customerName" type="text" autocomplete="name" required />
-            <p class="field-error" data-error-for="customer-name"></p>
-          </div>
-          <div class="field">
-            <label for="business-name">نام کسب‌وکار</label>
-            <input id="business-name" name="businessName" type="text" autocomplete="organization" required />
-            <p class="field-error" data-error-for="business-name"></p>
-          </div>
-          <div class="field">
-            <label for="city">شهر</label>
-            <input id="city" name="city" type="text" autocomplete="address-level2" required />
-            <p class="field-error" data-error-for="city"></p>
-          </div>
-          <div class="field">
-            <label for="mobile">شماره موبایل</label>
-            <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx" required style="direction:ltr;text-align:left;" />
-            <p class="field-error" data-error-for="mobile"></p>
+      <header class="order-hero">
+        <div class="hero-content">
+          <span class="hero-eyebrow">AKAY SHOP · WHOLESALE</span>
+          <h1>درخواست خرید عمده محصولات آرایشی و بهداشتی</h1>
+          <p>
+            محصولات موردنیاز کسب‌وکار خود را انتخاب کنید. فهرست سفارش شما
+            آماده می‌شود و برای استعلام قیمت و موجودی به واتساپ آکای شاپ
+            منتقل خواهید شد.
+          </p>
+
+          <div class="hero-features">
+            <span>✓ حداقل ۵ عدد از هر محصول</span>
+            <span>✓ تأمین محصولات از ترکیه</span>
+            <span>✓ استعلام قیمت پیش از نهایی‌کردن سفارش</span>
           </div>
         </div>
 
-        <h2>انتخاب محصولات</h2>
-        <div class="field">
-          <label for="product-select">افزودن محصول</label>
-          <select id="product-select" class="field input" style="padding:.65rem .9rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;background:#fff;width:100%;">
-            <option value="">— یک محصول انتخاب کنید —</option>
-            {productOptions.map((p) => <option value={p.value}>{p.label}</option>)}
-          </select>
+        <div class="hero-mark" aria-hidden="true">
+          <span class="hero-mark-small">AKAY</span>
+          <span class="hero-mark-large">SHOP</span>
+          <span class="hero-mark-line"></span>
+          <span class="hero-mark-caption">BEAUTY & CARE</span>
         </div>
-        <div id="selected-list"></div>
-        <p class="field-error" data-error-for="selected-list"></p>
+      </header>
 
-        <button type="submit" class="btn btn-primary">ارسال درخواست از طریق واتساپ</button>
-        <p class="card-meta">
-          با ارسال فرم، واتساپ باز می‌شود و پیام آماده نمایش داده می‌شود؛ تأیید و ارسال نهایی
-          پیام بر عهده شماست. هیچ پیامی به‌صورت خودکار ارسال نمی‌شود.
-        </p>
-      </form>
+      <div class="order-layout">
 
-      <h2 class="mt-2">مراحل پس از ثبت درخواست</h2>
-      <div class="steps">
-        {ORDER_STEPS.map((s) => (
-          <div class="step">
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
+        <main class="order-main">
+          <form id="order-form" class="order-form" novalidate>
+
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                  <h2>اطلاعات خریدار</h2>
+                  <p>اطلاعات تماس و مشخصات کسب‌وکار خود را وارد کنید.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="customer-name">
+                    نام و نام خانوادگی <span>*</span>
+                  </label>
+                  <input
+                    id="customer-name"
+                    name="customerName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="نام کامل شما"
+                    maxlength="100"
+                  />
+                  <p class="field-error" data-error-for="customer-name"></p>
+                </div>
+
+                <div class="field">
+                  <label for="business-name">
+                    نام فروشگاه یا کسب‌وکار <span>*</span>
+                  </label>
+                  <input
+                    id="business-name"
+                    name="businessName"
+                    type="text"
+                    autocomplete="organization"
+                    placeholder="نام فروشگاه، سالن یا شرکت"
+                    maxlength="120"
+                  />
+                  <p class="field-error" data-error-for="business-name"></p>
+                </div>
+
+                <div class="field">
+                  <label for="city">
+                    شهر محل فعالیت <span>*</span>
+                  </label>
+                  <input
+                    id="city"
+                    name="city"
+                    type="text"
+                    autocomplete="address-level2"
+                    placeholder="مثلاً ارومیه"
+                    maxlength="80"
+                  />
+                  <p class="field-error" data-error-for="city"></p>
+                </div>
+
+                <div class="field">
+                  <label for="mobile">
+                    شماره موبایل مشتری <span>*</span>
+                  </label>
+                  <input
+                    id="mobile"
+                    name="mobile"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="09123456789"
+                    dir="ltr"
+                    maxlength="20"
+                  />
+                  <p class="field-hint">
+                    شماره تماس خودتان را وارد کنید؛ شماره واتساپ آکای شاپ مقصد پیام است.
+                  </p>
+                  <p class="field-error" data-error-for="mobile"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section product-section">
+              <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                  <h2>انتخاب محصولات</h2>
+                  <p>برند و دسته‌بندی موردنیاز خود را به فهرست سفارش اضافه کنید.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="product-select">انتخاب دسته‌بندی و برند</label>
+                <div class="select-wrap">
+                  <select id="product-select">
+                    <option value="">یک محصول یا برند انتخاب کنید</option>
+                    {productOptions.map((product) => (
+                      <option value={product.value}>{product.label}</option>
+                    ))}
+                  </select>
+                  <span class="select-arrow" aria-hidden="true">⌄</span>
+                </div>
+                <p class="field-hint">
+                  پس از انتخاب، محصول به فهرست سفارش اضافه می‌شود.
+                </p>
+              </div>
+
+              <div class="selected-header">
+                <h3>فهرست سفارش شما</h3>
+                <span id="item-count" class="item-count">۰ مورد</span>
+              </div>
+
+              <div id="selected-list" class="selected-list">
+                <div class="empty-state" id="empty-state">
+                  <span class="empty-icon" aria-hidden="true">＋</span>
+                  <strong>هنوز محصولی انتخاب نکرده‌اید</strong>
+                  <p>از فهرست بالا برند و دسته‌بندی موردنظر را اضافه کنید.</p>
+                </div>
+              </div>
+
+              <p class="field-error product-error" data-error-for="selected-list"></p>
+
+              <div class="minimum-note">
+                <span class="minimum-icon">!</span>
+                <p>
+                  حداقل تعداد سفارش برای هر ردیف <strong>۵ عدد</strong> است.
+                  قیمت و موجودی پس از بررسی درخواست اعلام می‌شود.
+                </p>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-order" class="submit-button">
+                <span>ارسال درخواست به واتساپ</span>
+                <span class="submit-arrow" aria-hidden="true">←</span>
+              </button>
+
+              <p class="privacy-note">
+                با کلیک روی این دکمه، واتساپ باز می‌شود و متن درخواست شما
+                آماده خواهد بود. ارسال نهایی پیام با تأیید شما انجام می‌شود.
+              </p>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </main>
+
+        <aside class="order-sidebar">
+          <div class="sidebar-card">
+            <span class="sidebar-label">AKAY SHOP</span>
+            <h2>چرا از آکای شاپ استعلام بگیرید؟</h2>
+
+            <ul class="benefit-list">
+              <li>
+                <span>✓</span>
+                <div>
+                  <strong>تأمین عمده</strong>
+                  <p>مناسب فروشگاه‌ها و سالن‌های زیبایی</p>
+                </div>
+              </li>
+              <li>
+                <span>✓</span>
+                <div>
+                  <strong>تنوع برند و دسته‌بندی</strong>
+                  <p>انتخاب از میان برندها و محصولات قابل تأمین</p>
+                </div>
+              </li>
+              <li>
+                <span>✓</span>
+                <div>
+                  <strong>استعلام پیش از خرید</strong>
+                  <p>بررسی قیمت و موجودی پیش از تأیید سفارش</p>
+                </div>
+              </li>
+              <li>
+                <span>✓</span>
+                <div>
+                  <strong>ارتباط مستقیم</strong>
+                  <p>ثبت درخواست و پیگیری از طریق واتساپ</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="delivery-box">
+              <span class="delivery-icon">◷</span>
+              <div>
+                <strong>زمان تقریبی تأمین و تحویل</strong>
+                <p>۷ تا ۱۰ روز کاری از ترکیه، پس از تأیید سفارش و شرایط ارسال.</p>
+              </div>
+            </div>
+
+            <a
+              class="sidebar-whatsapp"
+              href="https://wa.me/989143403431"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ارتباط مستقیم با آکای شاپ
+              <span>←</span>
+            </a>
           </div>
-        ))}
+
+          <div class="sidebar-help">
+            <strong>نیاز به راهنمایی دارید؟</strong>
+            <p>برای پرسش درباره برندها و محصولات با ما در ارتباط باشید.</p>
+            <span dir="ltr">09143403431</span>
+          </div>
+        </aside>
+
       </div>
 
-      <div class="related-box">
-        <h2>لینک‌های مرتبط</h2>
-        <ul>
-          <li><a href="/brands/">برندهای قابل تأمین از ترکیه</a></li>
-          <li><a href="/categories/">دسته‌بندی محصولات</a></li>
-          <li><a href="/delivery/">شرایط تأمین و تحویل محصولات از ترکیه</a></li>
-          <li><a href="/faq/">سؤالات متداول</a></li>
-        </ul>
-      </div>
+      <section class="process-section">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <div>
+            <h2>مراحل پس از ارسال درخواست</h2>
+            <p>از ثبت فهرست تا بررسی و نهایی‌کردن سفارش</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          {ORDER_STEPS.map((step, index) => (
+            <article class="process-card">
+              <span class="process-number">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="related-section">
+        <h2>اطلاعات بیشتر درباره خرید عمده</h2>
+        <div class="related-links">
+          <a href="/brands/">مشاهده برندهای قابل تأمین <span>←</span></a>
+          <a href="/categories/">دسته‌بندی محصولات <span>←</span></a>
+          <a href="/delivery/">شرایط تأمین و تحویل <span>←</span></a>
+          <a href="/faq/">سؤالات متداول <span>←</span></a>
+        </div>
+      </section>
+
     </div>
   </section>
 </Layout>
 
+<style>
+  .order-page {
+    --order-brand: #781d3b;
+    --order-dark: #431526;
+    --order-gold: #bd9864;
+    --order-text: #30242a;
+    --order-muted: #81747a;
+    --order-border: #eee5e8;
+    padding: 28px 0 55px;
+    color: var(--order-text);
+  }
+
+  .order-container {
+    width: min(1160px, calc(100% - 36px));
+    margin-inline: auto;
+  }
+
+  .order-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: 260px;
+    padding: 42px 48px;
+    overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(205, 159, 105, .22), transparent 30%),
+      linear-gradient(120deg, #391422, #76213f 68%, #8b3654);
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(80, 19, 41, .15);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #e8c99e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  .order-hero h1 {
+    margin: 0 0 13px;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 35px);
+    line-height: 1.65;
+    font-weight: 900;
+  }
+
+  .order-hero p {
+    max-width: 700px;
+    margin: 0;
+    color: #f0dfe5;
+    font-size: 15px;
+    line-height: 2.1;
+  }
+
+  .hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 24px;
+  }
+
+  .hero-features span {
+    color: #f5e8ec;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .hero-mark {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 180px;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    transform: rotate(-8deg);
+  }
+
+  .hero-mark-small {
+    color: #e6c493;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 5px;
+  }
+
+  .hero-mark-large {
+    color: #fff;
+    font-size: 37px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 2px;
+  }
+
+  .hero-mark-line {
+    width: 55px;
+    height: 2px;
+    margin: 7px 0;
+    background: #d7b27c;
+  }
+
+  .hero-mark-caption {
+    color: #ead9df;
+    font-size: 9px;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  .order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 28px;
+    margin-top: 30px;
+  }
+
+  .order-main,
+  .sidebar-card,
+  .sidebar-help,
+  .process-section,
+  .related-section {
+    background: #fff;
+    border: 1px solid var(--order-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(55, 25, 38, .045);
+  }
+
+  .order-form {
+    padding: 32px;
+  }
+
+  .form-section + .form-section {
+    margin-top: 35px;
+    padding-top: 32px;
+    border-top: 1px solid var(--order-border);
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 26px;
+  }
+
+  .section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    color: #fff;
+    background: var(--order-brand);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    direction: ltr;
+  }
+
+  .section-heading h2 {
+    margin: 0 0 5px;
+    color: var(--order-text);
+    font-size: 21px;
+    font-weight: 900;
+  }
+
+  .section-heading p {
+    margin: 0;
+    color: var(--order-muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #44363c;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .field label span {
+    color: #c23e56;
+  }
+
+  .field input,
+  .select-wrap select {
+    width: 100%;
+    min-height: 51px;
+    padding: 12px 15px;
+    color: #30242a;
+    background: #fff;
+    border: 1px solid #e6dce0;
+    border-radius: 11px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+
+  .field input::placeholder {
+    color: #b0a4aa;
+  }
+
+  .field input:focus,
+  .select-wrap select:focus {
+    border-color: #a64c6a;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(120, 29, 59, .08);
+  }
+
+  .field input[dir="ltr"] {
+    text-align: left;
+  }
+
+  .field-hint {
+    margin: 7px 0 0;
+    color: #94868d;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .field-error {
+    min-height: 0;
+    margin: 5px 0 0;
+    color: #c13b50;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .field-error:not(:empty) {
+    padding: 5px 9px;
+    background: #fff1f2;
+    border-radius: 7px;
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap select {
+    appearance: none;
+    padding-left: 42px;
+    cursor: pointer;
+  }
+
+  .select-arrow {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    color: var(--order-brand);
+    font-size: 20px;
+    transform: translateY(-55%);
+    pointer-events: none;
+  }
+
+  .selected-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 28px 0 13px;
+  }
+
+  .selected-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .item-count {
+    padding: 5px 12px;
+    color: var(--order-brand);
+    background: #f9edf1;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .selected-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 155px;
+    padding: 22px;
+    text-align: center;
+    background: #fcf9fa;
+    border: 1px dashed #e5d7dd;
+    border-radius: 13px;
+  }
+
+  .empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 10px;
+    color: var(--order-brand);
+    background: #f5e7ec;
+    border-radius: 50%;
+    font-size: 23px;
+  }
+
+  .empty-state strong {
+    color: #57464e;
+    font-size: 14px;
+  }
+
+  .empty-state p {
+    margin: 5px 0 0;
+    color: #998b91;
+    font-size: 12px;
+  }
+
+  .product-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 105px 40px;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #eee5e8;
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .product-row:focus-within {
+    border-color: #c99bad;
+    box-shadow: 0 4px 15px rgba(120, 29, 59, .06);
+  }
+
+  .product-info {
+    min-width: 0;
+  }
+
+  .product-name {
+    display: block;
+    color: #45323b;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .product-subtitle {
+    display: block;
+    margin-top: 3px;
+    color: #9a8b92;
+    font-size: 11px;
+  }
+
+  .qty-control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .qty-control label {
+    color: #82747b;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .qty-input {
+    width: 100%;
+    height: 40px;
+    padding: 5px;
+    color: #3e3036;
+    background: #fcf9fa;
+    border: 1px solid #e8dce1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    direction: ltr;
+  }
+
+  .remove-product {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #b44355;
+    background: #fff2f3;
+    border: 1px solid #f3d9de;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 19px;
+    transition: background .2s, color .2s;
+  }
+
+  .remove-product:hover {
+    color: #fff;
+    background: #b44355;
+  }
+
+  .minimum-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 18px;
+    padding: 14px;
+    background: #fbf7f0;
+    border: 1px solid #eee2ce;
+    border-radius: 11px;
+  }
+
+  .minimum-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    color: #fff;
+    background: #b68b53;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .minimum-note p {
+    margin: 0;
+    color: #766044;
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .form-actions {
+    margin-top: 28px;
+  }
+
+  .submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 58px;
+    padding: 13px 20px;
+    color: #fff;
+    background: linear-gradient(120deg, #20b866, #0b9650);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(20, 160, 83, .19);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 25px rgba(20, 160, 83, .28);
+  }
+
+  .submit-button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+  }
+
+  .submit-arrow {
+    font-size: 22px;
+  }
+
+  .privacy-note {
+    margin: 12px 0 0;
+    color: #8d7f86;
+    font-size: 12px;
+    line-height: 2;
+    text-align: center;
+  }
+
+  .form-status {
+    display: none;
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .form-status.error {
+    display: block;
+    color: #a72c42;
+    background: #fff0f2;
+    border: 1px solid #f1d2d9;
+  }
+
+  .order-sidebar {
+    position: sticky;
+    top: 105px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .sidebar-card {
+    padding: 25px 22px;
+  }
+
+  .sidebar-label {
+    color: var(--order-gold);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  .sidebar-card h2 {
+    margin: 8px 0 22px;
+    color: var(--order-text);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.8;
+  }
+
+  .benefit-list {
+    display: grid;
+    gap: 19px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .benefit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .benefit-list li > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    color: #168d51;
+    background: #eaf8f0;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .benefit-list strong {
+    display: block;
+    color: #45363d;
+    font-size: 13px;
+  }
+
+  .benefit-list p {
+    margin: 3px 0 0;
+    color: #8d7f86;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .sidebar-divider {
+    height: 1px;
+    margin: 22px 0;
+    background: var(--order-border);
+  }
+
+  .delivery-box {
+    display: flex;
+    gap: 10px;
+    padding: 13px;
+    background: #faf6f0;
+    border: 1px solid #efe3d2;
+    border-radius: 11px;
+  }
+
+  .delivery-icon {
+    color: #a97b40;
+    font-size: 22px;
+  }
+
+  .delivery-box strong {
+    color: #6f5635;
+    font-size: 12px;
+  }
+
+  .delivery-box p {
+    margin: 4px 0 0;
+    color: #887354;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .sidebar-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 17px;
+    padding: 13px 14px;
+    color: #fff;
+    background: var(--order-brand);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: background .2s;
+  }
+
+  .sidebar-whatsapp:hover {
+    background: var(--order-dark);
+  }
+
+  .sidebar-whatsapp span {
+    font-size: 18px;
+  }
+
+  .sidebar-help {
+    padding: 19px;
+    background: #fcf9fa;
+  }
+
+  .sidebar-help strong {
+    color: var(--order-brand);
+    font-size: 14px;
+  }
+
+  .sidebar-help p {
+    margin: 7px 0;
+    color: #81747b;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .sidebar-help span {
+    color: #45343c;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .process-section {
+    margin-top: 32px;
+    padding: 32px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .process-card {
+    position: relative;
+    min-height: 155px;
+    padding: 20px 17px;
+    background: #fcf9fa;
+    border: 1px solid #f0e7eb;
+    border-radius: 13px;
+  }
+
+  .process-number {
+    color: #c39b6c;
+    font-size: 23px;
+    font-weight: 900;
+    direction: ltr;
+  }
+
+  .process-card h3 {
+    margin: 8px 0 6px;
+    color: #4a303a;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .process-card p {
+    margin: 0;
+    color: #84767d;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .related-section {
+    margin-top: 25px;
+    padding: 27px 30px;
+  }
+
+  .related-section h2 {
+    margin: 0 0 17px;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .related-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .related-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    min-height: 45px;
+    padding: 9px 12px;
+    color: #644452;
+    background: #fbf6f8;
+    border: 1px solid #f0e4e9;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+  }
+
+  .related-links a:hover {
+    color: var(--order-brand);
+    background: #f7eaf0;
+  }
+
+  .related-links a span {
+    color: var(--order-gold);
+    font-size: 17px;
+  }
+
+  @media (max-width: 900px) {
+    .order-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .order-sidebar {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .related-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-mark {
+      flex-basis: 145px;
+      width: 145px;
+      height: 145px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .order-page {
+      padding-top: 17px;
+    }
+
+    .order-container {
+      width: calc(100% - 24px);
+    }
+
+    .order-hero {
+      min-height: auto;
+      padding: 28px 22px;
+      border-radius: 16px;
+    }
+
+    .order-hero h1 {
+      font-size: 23px;
+    }
+
+    .order-hero p {
+      font-size: 13px;
+    }
+
+    .hero-features {
+      display: grid;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .hero-features span {
+      font-size: 11px;
+    }
+
+    .hero-mark {
+      display: none;
+    }
+
+    .order-layout {
+      margin-top: 17px;
+      gap: 17px;
+    }
+
+    .order-form {
+      padding: 21px 16px;
+    }
+
+    .section-heading {
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      flex-basis: 35px;
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 18px;
+    }
+
+    .section-heading p {
+      font-size: 11px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field label {
+      font-size: 13px;
+    }
+
+    .field input,
+    .select-wrap select {
+      min-height: 49px;
+      font-size: 14px;
+    }
+
+    .product-row {
+      grid-template-columns: minmax(0, 1fr) 75px 36px;
+      gap: 7px;
+      padding: 10px;
+    }
+
+    .product-name {
+      font-size: 12px;
+    }
+
+    .qty-input {
+      height: 37px;
+      font-size: 13px;
+    }
+
+    .remove-product {
+      width: 34px;
+      height: 36px;
+    }
+
+    .submit-button {
+      min-height: 55px;
+      font-size: 14px;
+    }
+
+    .order-sidebar {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar-card {
+      padding: 22px 18px;
+    }
+
+    .process-section {
+      margin-top: 18px;
+      padding: 22px 16px;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .process-card {
+      min-height: 145px;
+      padding: 14px 12px;
+    }
+
+    .process-card h3 {
+      font-size: 12px;
+    }
+
+    .process-card p {
+      font-size: 11px;
+    }
+
+    .related-section {
+      padding: 21px 16px;
+    }
+
+    .related-section h2 {
+      font-size: 16px;
+    }
+
+    .related-links {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .related-links a {
+      min-height: 48px;
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .steps-grid,
+    .related-links {
+      grid-template-columns: 1fr;
+    }
+
+    .product-row {
+      grid-template-columns: minmax(0, 1fr) 65px 34px;
+    }
+  }
+</style>
+
 <script>
   const MIN_QTY = 5;
-  const WA_URL = 'https://wa.me/989143403431';
-  const toEn = (s: string) => s.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  const WHATSAPP_NUMBER = '989143403431';
+
+  type OrderItem = {
+    key: string;
+    label: string;
+    brand: string;
+    category: string;
+    qty: number;
+  };
+
   const form = document.getElementById('order-form') as HTMLFormElement | null;
   const select = document.getElementById('product-select') as HTMLSelectElement | null;
   const list = document.getElementById('selected-list');
-  const items: { key: string; label: string; qty: number }[] = [];
+  const emptyState = document.getElementById('empty-state');
+  const itemCount = document.getElementById('item-count');
+  const statusBox = document.getElementById('form-status');
+
+  const items: OrderItem[] = [];
+
+  const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+  const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+
+  function normalizeDigits(value: string): string {
+    return value
+      .replace(/[۰-۹]/g, (digit) => String(persianDigits.indexOf(digit)))
+      .replace(/[٠-٩]/g, (digit) => String(arabicDigits.indexOf(digit)));
+  }
+
+  function normalizeMobile(value: string): string {
+    let mobile = normalizeDigits(value).replace(/[^\d]/g, '');
+
+    if (mobile.startsWith('0098')) {
+      mobile = '0' + mobile.slice(4);
+    } else if (mobile.startsWith('98') && mobile.length === 12) {
+      mobile = '0' + mobile.slice(2);
+    } else if (mobile.startsWith('9') && mobile.length === 10) {
+      mobile = '0' + mobile;
+    }
+
+    return mobile;
+  }
+
+  function setError(name: string, message: string) {
+    const element = document.querySelector<HTMLElement>(
+      `[data-error-for="${name}"]`
+    );
+
+    if (element) {
+      element.textContent = message;
+    }
+  }
+
+  function clearErrors() {
+    [
+      'customer-name',
+      'business-name',
+      'city',
+      'mobile',
+      'selected-list',
+    ].forEach((name) => setError(name, ''));
+
+    if (statusBox) {
+      statusBox.textContent = '';
+      statusBox.className = 'form-status';
+    }
+  }
+
+  function showStatus(message: string) {
+    if (!statusBox) return;
+
+    statusBox.textContent = message;
+    statusBox.className = 'form-status error';
+  }
+
+  function updateCount() {
+    if (!itemCount) return;
+
+    const count = items.length;
+    const digits = String(count).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+
+    itemCount.textContent = `${digits} مورد`;
+  }
 
   function renderList() {
     if (!list) return;
+
     list.innerHTML = '';
-    items.forEach((item, i) => {
+
+    if (items.length === 0) {
+      if (emptyState) {
+        const newEmpty = emptyState.cloneNode(true) as HTMLElement;
+        newEmpty.style.display = 'flex';
+        list.appendChild(newEmpty);
+      }
+
+      updateCount();
+      return;
+    }
+
+    items.forEach((item, index) => {
       const row = document.createElement('div');
-      row.className = 'step';
-      row.style.display = 'flex';
-      row.style.alignItems = 'center';
-      row.style.gap = '0.75rem';
-      const name = document.createElement('span');
+      row.className = 'product-row';
+
+      const info = document.createElement('div');
+      info.className = 'product-info';
+
+      const name = document.createElement('strong');
+      name.className = 'product-name';
       name.textContent = item.label;
-      name.style.flex = '1';
+
+      const subtitle = document.createElement('span');
+      subtitle.className = 'product-subtitle';
+      subtitle.textContent = 'درخواست قیمت و موجودی';
+
+      info.append(name, subtitle);
+
+      const qtyWrap = document.createElement('div');
+      qtyWrap.className = 'qty-control';
+
+      const qtyLabel = document.createElement('label');
+      qtyLabel.textContent = 'تعداد';
+
       const qty = document.createElement('input');
       qty.type = 'number';
+      qty.className = 'qty-input';
       qty.min = String(MIN_QTY);
+      qty.step = '1';
       qty.value = String(item.qty);
-      qty.setAttribute('aria-label', `تعداد برای ${item.label}`);
-      qty.style.width = '6rem';
-      qty.addEventListener('change', () => {
-        items[i].qty = parseInt(qty.value || '0', 10);
+      qty.inputMode = 'numeric';
+      qty.setAttribute('aria-label', `تعداد ${item.label}`);
+
+      qty.addEventListener('input', () => {
+        const normalized = normalizeDigits(qty.value);
+        if (qty.value !== normalized) qty.value = normalized;
+
+        items[index].qty = qty.value === '' ? 0 : Number(qty.value);
+
+        qty.setCustomValidity(
+          Number.isInteger(items[index].qty) && items[index].qty >= MIN_QTY
+            ? ''
+            : `حداقل تعداد ${MIN_QTY} عدد است.`
+        );
       });
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.textContent = 'حذف';
-      del.className = 'btn btn-outline btn-sm';
-      del.addEventListener('click', () => {
-        items.splice(i, 1);
+
+      qtyWrap.append(qtyLabel, qty);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-product';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `حذف ${item.label}`);
+
+      remove.addEventListener('click', () => {
+        items.splice(index, 1);
         renderList();
+        setError('selected-list', '');
       });
-      row.append(name, qty, del);
+
+      row.append(info, qtyWrap, remove);
       list.appendChild(row);
     });
+
+    updateCount();
   }
 
   select?.addEventListener('change', () => {
-    const opt = select.selectedOptions[0];
-    if (!opt || !opt.value) return;
-    if (!items.some((it) => it.key === opt.value)) {
-      items.push({ key: opt.value, label: opt.textContent?.trim() || opt.value, qty: MIN_QTY });
-      renderList();
+    const option = select.selectedOptions[0];
+
+    if (!option || !option.value) return;
+
+    const existing = items.some((item) => item.key === option.value);
+
+    if (existing) {
+      showStatus('این مورد قبلاً به فهرست سفارش اضافه شده است.');
+      select.value = '';
+      return;
     }
+
+    const [brandSlug, categorySlug] = option.value.split('::');
+
+    const label = option.textContent?.trim() || option.value;
+    const parts = label.split(' — ');
+
+    items.push({
+      key: option.value,
+      label,
+      category: parts[0] || categorySlug,
+      brand: parts[1] || brandSlug,
+      qty: MIN_QTY,
+    });
+
+    renderList();
+    setError('selected-list', '');
+
+    if (statusBox) {
+      statusBox.textContent = '';
+      statusBox.className = 'form-status';
+    }
+
     select.value = '';
   });
 
-  function setError(name: string, msg: string) {
-    const el = document.querySelector(`[data-error-for="${name}"]`);
-    if (el) el.textContent = msg;
-  }
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    clearErrors();
 
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    ['customer-name', 'business-name', 'city', 'mobile', 'selected-list'].forEach((n) => setError(n, ''));
-    let ok = true;
+    const nameInput = form.elements.namedItem('customerName') as HTMLInputElement;
+    const businessInput = form.elements.namedItem('businessName') as HTMLInputElement;
+    const cityInput = form.elements.namedItem('city') as HTMLInputElement;
+    const mobileInput = form.elements.namedItem('mobile') as HTMLInputElement;
 
-    const name = (form.elements.namedItem('customerName') as HTMLInputElement).value.trim();
-    const business = (form.elements.namedItem('businessName') as HTMLInputElement).value.trim();
-    const city = (form.elements.namedItem('city') as HTMLInputElement).value.trim();
-    const mobile = toEn((form.elements.namedItem('mobile') as HTMLInputElement).value.trim());
+    const name = nameInput.value.trim();
+    const business = businessInput.value.trim();
+    const city = cityInput.value.trim();
+    const mobile = normalizeMobile(mobileInput.value);
 
-    if (!name) { setError('customer-name', 'نام و نام خانوادگی را وارد کنید.'); ok = false; }
-    if (!business) { setError('business-name', 'نام کسب‌وکار را وارد کنید.'); ok = false; }
-    if (!city) { setError('city', 'شهر را وارد کنید.'); ok = false; }
+    mobileInput.value = mobile;
+
+    let valid = true;
+
+    if (!name) {
+      setError('customer-name', 'نام و نام خانوادگی را وارد کنید.');
+      valid = false;
+    }
+
+    if (!business) {
+      setError('business-name', 'نام فروشگاه یا کسب‌وکار را وارد کنید.');
+      valid = false;
+    }
+
+    if (!city) {
+      setError('city', 'شهر محل فعالیت را وارد کنید.');
+      valid = false;
+    }
+
     if (!/^09\d{9}$/.test(mobile)) {
-      setError('mobile', 'شماره موبایل معتبر وارد کنید (مثال: 09123456789).');
-      ok = false;
+      setError(
+        'mobile',
+        'شماره موبایل معتبر وارد کنید؛ مانند 09123456789 یا +989123456789.'
+      );
+      valid = false;
     }
+
     if (items.length === 0) {
-      setError('selected-list', 'حداقل یک محصول انتخاب کنید.');
-      ok = false;
+      setError('selected-list', 'حداقل یک محصول به فهرست سفارش اضافه کنید.');
+      valid = false;
     }
-    const low = items.filter((it) => it.qty < MIN_QTY);
-    if (low.length > 0) {
-      setError('selected-list', `برای هر محصول حداقل ${MIN_QTY} عدد لازم است. موارد ناقص: ${low.map((l) => l.label).join('، ')}`);
-      ok = false;
+
+    const invalidItems = items.filter(
+      (item) => !Number.isInteger(item.qty) || item.qty < MIN_QTY
+    );
+
+    if (invalidItems.length > 0) {
+      setError(
+        'selected-list',
+        `تعداد این موارد باید عدد صحیح و حداقل ${MIN_QTY} باشد: ${invalidItems.map((item) => item.label).join('، ')}`
+      );
+      valid = false;
     }
-    if (!ok) {
-      const alertBox = document.createElement('div');
-      alertBox.className = 'form-alert error';
-      alertBox.textContent = 'لطفاً خطاهای مشخص‌شده را برطرف کنید.';
-      form.prepend(alertBox);
-      setTimeout(() => alertBox.remove(), 4000);
+
+    if (!valid) {
+      showStatus('اطلاعات مشخص‌شده را اصلاح کنید و دوباره درخواست را ارسال کنید.');
+
+      const firstError = form.querySelector<HTMLElement>(
+        '.field-error:not(:empty)'
+      );
+
+      firstError?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+
       return;
     }
 
     const lines = [
-      'سلام، درخواست خرید عمده محصولات آرایشی و بهداشتی دارم.',
+      'سلام، از طریق وب‌سایت آکای شاپ برای خرید عمده محصولات آرایشی، زیبایی و بهداشتی ترکیه درخواست دارم.',
       '',
-      `نام: ${name}`,
-      `کسب‌وکار: ${business}`,
+      'مشخصات خریدار:',
+      `نام و نام خانوادگی: ${name}`,
+      `نام کسب‌وکار: ${business}`,
       `شهر: ${city}`,
-      `موبایل: ${mobile}`,
+      `شماره موبایل مشتری: ${mobile}`,
       '',
-      'فهرست محصولات:',
-      ...items.map((it, i) => `${i + 1}. ${it.label} — تعداد: ${it.qty}`),
+      'فهرست درخواست محصولات:',
+      ...items.map(
+        (item, index) =>
+          `${index + 1}. ${item.label} | تعداد: ${item.qty} عدد`
+      ),
       '',
-      'لطفاً قیمت و موجودی را اعلام کنید.',
+      'لطفاً قیمت، موجودی و شرایط تأمین و تحویل را اعلام کنید.',
     ];
-    const url = `${WA_URL}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+    // انتقال مستقیم به واتساپ؛ بدون اتکا به بازشدن پنجره جدید.
+    window.location.assign(whatsappUrl);
   });
+
+  renderList();
 </script>
