@@ -4,12 +4,6 @@ import { MAIN_NAV, SITE } from '../data/site';
 import { BRANDS } from '../data/brands';
 import { CATEGORIES } from '../data/categories';
 
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonicalUrl = new URL(
-  pathname === '/' ? '/' : `${pathname}/`,
-  SITE.url
-).toString();
-
 const whatsappMessage =
   'سلام، از طریق وب‌سایت آکای‌شاپ مراجعه کردم. برای استعلام قیمت عمده محصولات آرایشی، زیبایی و بهداشتی اورجینال ترکیه راهنمایی می‌خواهم.';
 
@@ -61,9 +55,8 @@ const websiteSchema = {
   <meta name="theme-color" content="#701d3a" />
   <meta name="generator" content={Astro.generator} />
 
-  <title>{SITE.name} | عمده‌فروشی محصولات آرایشی و بهداشتی ترکیه</title>
-  <meta name="description" content={SITE.description} />
-  <link rel="canonical" href={canonicalUrl} />
+  <!-- SEO title, description, canonical and page-specific social metadata are
+       provided by each page through the named head slot to prevent duplicates. -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -76,9 +69,6 @@ const websiteSchema = {
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:site_name" content={SITE.name} />
-  <meta property="og:title" content={`${SITE.name} | عمده‌فروشی محصولات آرایشی و بهداشتی ترکیه`} />
-  <meta property="og:description" content={SITE.description} />
-  <meta property="og:url" content={canonicalUrl} />
 
   <slot name="head" />
 
