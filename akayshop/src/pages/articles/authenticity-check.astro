@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../data/site';
 
@@ -21,6 +22,7 @@ const pageSchema = {
       content="چک‌لیست عمومی بررسی اصالت محصولات آرایشی پیش از خرید عمده: بسته‌بندی، کد محصول، منبع تأمین و پرسش‌هایی که پیش از سفارش باید بپرسید."
     />
     <link rel="canonical" href={`${SITE.url}/articles/authenticity-check/`} />
+    <SocialMeta title={"نکات بررسی اصالت محصولات آرایشی"} description={"چک‌لیست عمومی بررسی اصالت محصولات آرایشی پیش از خرید عمده: بسته‌بندی، کد محصول، منبع تأمین و پرسش‌هایی که پیش از سفارش باید بپرسید."} canonical={`${SITE.url}/articles/authenticity-check/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
