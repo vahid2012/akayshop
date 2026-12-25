@@ -16,7 +16,9 @@ export const GET: APIRoute = () => {
   ];
 
   const all = [...staticPages, ...brandPages, ...catPages, ...articlePages];
-  const today = new Date().toISOString().slice(0, 10);
+
+  // lastmod is intentionally omitted until each URL has a trustworthy
+  // content-modified date. Publishing the build date for every URL is misleading.
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -24,7 +26,6 @@ ${all
   .map(
     (p) => `  <url>
     <loc>${SITE.url}/${p}</loc>
-    <lastmod>${today}</lastmod>
   </url>`
   )
   .join('\n')}
