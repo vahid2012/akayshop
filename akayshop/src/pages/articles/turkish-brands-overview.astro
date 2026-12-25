@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../data/site';
 
@@ -21,6 +22,7 @@ const pageSchema = {
       content="معرفی برندهای آرایشی و بهداشتی ترکیه: گلدن رز، فلورمار، پاستل، فارماسی، د پیورست سالوشنز، مارودرم، بیوکسین و دیگر برندهای قابل تأمین برای فروشگاه‌های ایرانی."
     />
     <link rel="canonical" href={`${SITE.url}/articles/turkish-brands-overview/`} />
+    <SocialMeta title={"معرفی برندهای آرایشی ترکیه"} description={"معرفی برندهای آرایشی و بهداشتی ترکیه: گلدن رز، فلورمار، پاستل، فارماسی، د پیورست سالوشنز، مارودرم، بیوکسین و دیگر برندهای قابل تأمین برای فروشگاه‌های ایرانی."} canonical={`${SITE.url}/articles/turkish-brands-overview/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
