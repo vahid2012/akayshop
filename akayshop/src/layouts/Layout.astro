@@ -1,6 +1,6 @@
 
 ---
-import { MAIN_NAV, SITE } from '../data/site';
+import { MAIN_NAV, SITE, OG_IMAGE } from '../data/site';
 import { BRANDS } from '../data/brands';
 import { CATEGORIES } from '../data/categories';
 
@@ -71,6 +71,9 @@ const websiteSchema = {
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:image" content={OG_IMAGE} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={OG_IMAGE} />
 
   <slot name="head" />
 
