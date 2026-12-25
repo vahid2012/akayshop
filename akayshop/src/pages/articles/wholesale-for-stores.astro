@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../data/site';
 
@@ -21,6 +22,7 @@ const pageSchema = {
       content="راهنمای ثبت سفارش عمده محصولات آرایشی برای فروشگاه‌ها و سالن‌های زیبایی: ساخت فهرست خرید، تعیین تعداد، استعلام قیمت و پیگیری سفارش از ترکیه."
     />
     <link rel="canonical" href={`${SITE.url}/articles/wholesale-for-stores/`} />
+    <SocialMeta title={"راهنمای سفارش عمده برای فروشگاه‌های آرایشی"} description={"راهنمای ثبت سفارش عمده محصولات آرایشی برای فروشگاه‌ها و سالن‌های زیبایی: ساخت فهرست خرید، تعیین تعداد، استعلام قیمت و پیگیری سفارش از ترکیه."} canonical={`${SITE.url}/articles/wholesale-for-stores/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
