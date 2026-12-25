@@ -18,4 +18,16 @@
 - [تحویل و شرایط ارسال](https://akayshop.ir/delivery/): مراحل سفارش و زمان تحویل تقریبی
 - [سؤالات متداول](https://akayshop.ir/faq/): پاسخ پرسش‌های رایج
 - [تماس با ما](https://akayshop.ir/contact/): راه‌های ارتباطی
-- [مقالات](https://akayshop.ir/articles/): راهنماهای خرید عمده و معرفی برندها
+
+## مقالات و راهنماها
+
+- [مقالات آکای شاپ](https://akayshop.ir/articles/): فهرست همه راهنماها
+- [راهنمای خرید عمده لوازم آرایشی ترکیه](https://akayshop.ir/articles/wholesale-guide-turkey/): مراحل سفارش، حداقل تعداد، استعلام و تحویل
+- [معرفی برندهای آرایشی ترکیه](https://akayshop.ir/articles/turkish-brands-overview/): مرور برندها و گروه‌های محصولی
+- [راهنمای انتخاب محصولات مراقبت پوست](https://akayshop.ir/articles/skincare-selection-guide/): دسته‌های اصلی اسکین‌کر
+- [نکات بررسی اصالت محصولات آرایشی](https://akayshop.ir/articles/authenticity-check/): چک‌لیست عمومی بررسی اصالت
+- [راهنمای سفارش عمده برای فروشگاه‌های آرایشی](https://akayshop.ir/articles/wholesale-for-stores/): برنامه‌ریزی سبد خرید و پیگیری سفارش
+
+## نقشه سایت
+
+- [Sitemap XML](https://akayshop.ir/sitemap.xml): فهرست URLهای قابل ایندکس سایت
