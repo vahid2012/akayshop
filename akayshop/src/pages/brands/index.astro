@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import { BRANDS, getBrandImage } from '../../data/brands';
@@ -21,6 +22,7 @@ const pageSchema = {
       content="فهرست برندهای قابل تأمین آکای شاپ از ترکیه: گلدن رز، فلورمار، پاستل، فارماسی، د پیورست سالوشنز، مارودرم، کازمد، درموسکین، بیوکسین، گابرینی و نوت."
     />
     <link rel="canonical" href={`${SITE.url}/brands/`} />
+    <SocialMeta title={"برندهای آرایشی و بهداشتی ترکیه"} description={"فهرست برندهای قابل تأمین آکای شاپ از ترکیه: گلدن رز، فلورمار، پاستل، فارماسی، د پیورست سالوشنز، مارودرم، کازمد، درموسکین، بیوکسین، گابرینی و نوت."} canonical={`${SITE.url}/brands/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
