@@ -9,7 +9,17 @@ import { ORDER_STEPS } from '../data/content';
 
 const pageTitle = 'ثبت سفارش عمده لوازم آرایشی و بهداشتی ترکیه | آکای شاپ';
 const pageDescription =
-  'درخواست خرید عمده محصولات آرایشی، زیبایی و بهداشتی اورجینال ترکیه از آکای شاپ. محصولات موردنظر، تعداد و مشخصات کسب‌وکار خود را ثبت کنید و قیمت و موجودی را از طریق واتساپ استعلام بگیرید. حداقل سفارش ۵ عدد از هر محصول.';
+  'خرید عمده و تأمین لوازم آرایشی، محصولات مراقبت پوست و بهداشتی ترکیه برای فروشگاه‌ها و کسب‌وکارها در سراسر ایران. ثبت درخواست آنلاین، حداقل ۵ عدد از هر محصول و استعلام قیمت و موجودی از آکای شاپ.';
+
+const wholesaleFaqs = [
+  { question: 'آیا آکای شاپ به تمام شهرهای ایران ارسال دارد؟', answer: 'بله. امکان ارسال سفارش‌های تأییدشده به شهرهای مختلف ایران وجود دارد. روش، هزینه و زمان ارسال با توجه به مقصد و شرایط سفارش پیش از نهایی‌شدن هماهنگ می‌شود.' },
+  { question: 'حداقل تعداد سفارش عمده چقدر است؟', answer: 'حداقل تعداد ثبت درخواست برای هر محصول ۵ عدد است. اگر چند محصول مختلف نیاز دارید، می‌توانید هرکدام را جداگانه به فهرست درخواست اضافه کنید.' },
+  { question: 'آیا قیمت‌ها در سایت درج شده‌اند؟', answer: 'قیمت و موجودی ممکن است با توجه به برند، مدل محصول و شرایط تأمین تغییر کند؛ به همین دلیل پس از دریافت فهرست درخواست، قیمت و موجودی بررسی و از طریق واتساپ اعلام می‌شود.' },
+  { question: 'چه برندهایی برای خرید عمده قابل درخواست هستند؟', answer: 'برندهای معرفی‌شده در صفحه برندهای آکای شاپ و گزینه‌های موجود در فرم سفارش قابل بررسی هستند. امکان تأمین هر قلم پس از استعلام موجودی تأیید می‌شود.' },
+  { question: 'چه کسانی می‌توانند سفارش عمده ثبت کنند؟', answer: 'فروشگاه‌های لوازم آرایشی و بهداشتی، فروشگاه‌های آنلاین، سالن‌های زیبایی و سایر کسب‌وکارهای مرتبط می‌توانند درخواست تأمین عمده ثبت کنند.' },
+  { question: 'ثبت فرم به معنی نهایی‌شدن خرید است؟', answer: 'خیر. فرم، فهرست اولیه درخواست شما را در واتساپ آماده می‌کند. سفارش پس از بررسی موجودی، اعلام قیمت و هماهنگی شرایط پرداخت و ارسال نهایی می‌شود.' },
+  { question: 'زمان تأمین و تحویل سفارش چقدر است؟', answer: 'زمان تقریبی درج‌شده برای تأمین و تحویل ۷ تا ۱۰ روز کاری از ترکیه است؛ زمان نهایی با توجه به موجودی، مقصد و شرایط ارسال هنگام تأیید سفارش اعلام می‌شود.' },
+];
 
 const canonical = new URL('/wholesale-order/', SITE.url).toString();
 
@@ -40,7 +50,8 @@ const pageSchema = {
   },
   about: {
     '@type': 'Service',
-    name: 'ثبت درخواست خرید عمده محصولات آرایشی و بهداشتی ترکیه',
+    name: 'خدمات تأمین و خرید عمده لوازم آرایشی و بهداشتی ترکیه',
+    serviceType: 'تأمین عمده محصولات آرایشی، مراقبت پوست و بهداشتی',
     provider: {
       '@type': 'Organization',
       name: SITE.name,
@@ -51,6 +62,16 @@ const pageSchema = {
       name: 'Iran',
     },
   },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: wholesaleFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
 };
 ---
 
@@ -68,7 +89,7 @@ const pageSchema = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify([pageSchema, faqSchema])} />
   </fragment>
 
   <Breadcrumbs
@@ -108,7 +129,7 @@ const pageSchema = {
 
       <div class="order-layout">
 
-        <main class="order-main">
+        <div class="order-main">
           <form id="order-form" class="order-form" novalidate>
 
             <section class="form-section">
@@ -201,7 +222,7 @@ const pageSchema = {
                 <label for="product-select">انتخاب دسته‌بندی و برند</label>
                 <div class="select-wrap">
                   <select id="product-select">
-                    <option value="">یک محصول یا برند انتخاب کنید</option>
+                    <option value="">یک دسته‌بندی و برند انتخاب کنید</option>
                     {productOptions.map((product) => (
                       <option value={product.value}>{product.label}</option>
                     ))}
@@ -209,7 +230,7 @@ const pageSchema = {
                   <span class="select-arrow" aria-hidden="true">⌄</span>
                 </div>
                 <p class="field-hint">
-                  پس از انتخاب، محصول به فهرست سفارش اضافه می‌شود.
+                  این فهرست برای انتخاب گروه محصول و برند است؛ مدل دقیق، رنگ یا کد کالا در مرحله استعلام با شما هماهنگ می‌شود.
                 </p>
               </div>
 
@@ -251,7 +272,7 @@ const pageSchema = {
               <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
             </div>
           </form>
-        </main>
+        </div>
 
         <aside class="order-sidebar">
           <div class="sidebar-card">
@@ -318,6 +339,77 @@ const pageSchema = {
         </aside>
 
       </div>
+
+
+      <section class="wholesale-guide" aria-labelledby="wholesale-guide-title">
+        <div class="guide-intro">
+          <span class="guide-eyebrow">WHOLESALE SUPPLY IN IRAN</span>
+          <h2 id="wholesale-guide-title">خرید عمده لوازم آرایشی و بهداشتی ترکیه برای فروشگاه‌ها در سراسر ایران</h2>
+          <p>
+            آکای شاپ درخواست تأمین عمده محصولات آرایشی، مراقبت پوست، مو و بهداشتی برندهای ترکیه را برای کسب‌وکارهای ایرانی دریافت می‌کند.
+            فروشگاه‌های حضوری و آنلاین، پخش‌کنندگان و سالن‌های زیبایی می‌توانند برند و گروه کالایی موردنیازشان را در فرم بالا مشخص کنند.
+            پس از ثبت درخواست، امکان تأمین هر قلم، قیمت روز و موجودی بررسی می‌شود و جزئیات برای تصمیم‌گیری در اختیار شما قرار می‌گیرد.
+          </p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>تأمین عمده برای کسب‌وکارها</h3>
+            <p>این مسیر برای خریدهای تجاری و سفارش چندتایی طراحی شده است. حداقل تعداد درخواست برای هر محصول ۵ عدد است؛ تعداد هر قلم را در فهرست سفارش وارد کنید.</p>
+          </article>
+          <article class="guide-card">
+            <h3>ارسال به شهرهای مختلف ایران</h3>
+            <p>امکان ارسال سفارش تأییدشده به سراسر ایران وجود دارد. هزینه، روش و زمان تحویل با توجه به شهر مقصد و شرایط سفارش پیش از نهایی‌شدن هماهنگ می‌شود.</p>
+          </article>
+          <article class="guide-card">
+            <h3>استعلام قبل از پرداخت</h3>
+            <p>ثبت درخواست به معنی خرید قطعی یا تضمین موجودی نیست. ابتدا قیمت و امکان تأمین بررسی می‌شود و پس از توافق درباره جزئیات، سفارش نهایی خواهد شد.</p>
+          </article>
+        </div>
+
+        <div class="guide-columns">
+          <div>
+            <h2>برندهای قابل بررسی برای سفارش عمده</h2>
+            <p>برای مشاهده اطلاعات هر برند و گروه محصولات آن، وارد صفحه اختصاصی برند شوید. موجودی هر محصول باید هنگام ثبت درخواست استعلام شود.</p>
+            <ul class="guide-link-list">
+              {BRANDS.map((brand) => (
+                <li><a href={`/brands/${brand.slug}/`}>{brand.namePersian} ({brand.name})</a></li>
+              ))}
+            </ul>
+            <a class="guide-more-link" href="/brands/">مشاهده همه برندها ←</a>
+          </div>
+          <div>
+            <h2>دسته‌بندی‌های محصولات عمده</h2>
+            <p>می‌توانید درخواست خود را بر اساس گروه کالایی ثبت کنید؛ انتخاب گروه به معنی تأیید موجودی مدل خاصی نیست.</p>
+            <ul class="guide-link-list">
+              {CATEGORIES.map((category) => (
+                <li><a href={`/categories/${category.slug}/`}>{category.name}</a></li>
+              ))}
+            </ul>
+            <a class="guide-more-link" href="/categories/">مشاهده همه دسته‌بندی‌ها ←</a>
+          </div>
+        </div>
+
+        <section class="guide-process" aria-labelledby="guide-process-title">
+          <h2 id="guide-process-title">مراحل خرید عمده از آکای شاپ</h2>
+          <ol>
+            <li><strong>انتخاب گروه و برند:</strong> دسته‌بندی‌ها و برندهای موردنیاز را در فرم انتخاب کنید.</li>
+            <li><strong>ثبت تعداد و اطلاعات:</strong> برای هر ردیف حداقل ۵ عدد وارد کنید و اطلاعات تماس و کسب‌وکار را بنویسید.</li>
+            <li><strong>استعلام قیمت و موجودی:</strong> درخواست در واتساپ آماده می‌شود تا جزئیات تأمین و قیمت بررسی شود.</li>
+            <li><strong>تأیید و هماهنگی ارسال:</strong> پس از توافق بر سر اقلام، مبلغ و شرایط، روش ارسال به شهر مقصد هماهنگ می‌شود.</li>
+          </ol>
+        </section>
+
+        <section class="guide-faq" aria-labelledby="wholesale-faq-title">
+          <h2 id="wholesale-faq-title">سؤالات متداول خرید عمده</h2>
+          {wholesaleFaqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </section>
+      </section>
 
       <section class="process-section">
         <div class="section-heading">
@@ -1300,6 +1392,42 @@ const pageSchema = {
       grid-template-columns: minmax(0, 1fr) 65px 34px;
     }
   }
+
+  .wholesale-guide {
+    margin-top: 54px;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--order-border);
+    border-radius: 22px;
+    background: #fff;
+  }
+  .guide-intro { max-width: 900px; margin-bottom: 28px; }
+  .guide-eyebrow { color: var(--order-brand); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+  .wholesale-guide h2 { margin: 8px 0 12px; color: var(--order-dark); font-size: clamp(20px, 2.4vw, 27px); line-height: 1.8; }
+  .wholesale-guide p { color: var(--order-muted); line-height: 2.15; margin: 0 0 12px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 36px; }
+  .guide-card { padding: 20px; border: 1px solid var(--order-border); border-radius: 14px; background: #fffdfd; }
+  .guide-card h3 { margin: 0 0 8px; color: var(--order-dark); font-size: 16px; }
+  .guide-card p { margin: 0; font-size: 13px; }
+  .guide-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 26px 0; border-top: 1px solid var(--order-border); border-bottom: 1px solid var(--order-border); }
+  .guide-link-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; padding: 0; margin: 16px 0; list-style: none; }
+  .guide-link-list a, .guide-more-link { color: var(--order-brand); text-decoration: none; font-size: 13px; font-weight: 700; }
+  .guide-link-list a:hover, .guide-more-link:hover { text-decoration: underline; }
+  .guide-process { padding: 28px 0; }
+  .guide-process ol { margin: 12px 0 0; padding-right: 22px; }
+  .guide-process li { padding: 5px 0; color: var(--order-muted); line-height: 2; }
+  .guide-process strong { color: var(--order-text); }
+  .guide-faq { padding-top: 22px; border-top: 1px solid var(--order-border); }
+  .faq-item { padding: 15px 0; border-bottom: 1px solid var(--order-border); }
+  .faq-item summary { color: var(--order-dark); cursor: pointer; font-weight: 800; }
+  .faq-item p { margin: 10px 0 0; font-size: 14px; }
+  @media (max-width: 760px) {
+    .guide-grid, .guide-columns { grid-template-columns: 1fr; }
+    .guide-link-list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 420px) {
+    .guide-link-list { grid-template-columns: 1fr; }
+  }
+
 </style>
 
 <script>
