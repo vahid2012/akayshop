@@ -9,6 +9,8 @@ const whatsappMessage =
 
 const whatsappUrl = `https://wa.me/989143403431?text=${encodeURIComponent(whatsappMessage)}`;
 
+const pathname = Astro.url.pathname;
+
 const isActive = (href: string) => {
   const p = href.replace(/\/$/, '') || '/';
   return pathname === p || (p !== '/' && pathname.startsWith(p + '/'));
