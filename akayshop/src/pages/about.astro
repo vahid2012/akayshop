@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 
@@ -19,6 +20,7 @@ const pageSchema = {
       content="آکای شاپ یک کسب‌وکار عمده‌فروشی (B2B) است که محصولات آرایشی و بهداشتی اورجینال ترکیه را برای فروشگاه‌ها، سالن‌های زیبایی و پخش‌کنندگان در ایران تأمین می‌کند."
     />
     <link rel="canonical" href={`${SITE.url}/about/`} />
+    <SocialMeta title={"درباره آکای شاپ"} description={"آکای شاپ یک کسب‌وکار عمده‌فروشی (B2B) است که محصولات آرایشی و بهداشتی اورجینال ترکیه را برای فروشگاه‌ها، سالن‌های زیبایی و پخش‌کنندگان در ایران تأمین می‌کند."} canonical={`${SITE.url}/about/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
