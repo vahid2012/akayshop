@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../data/site';
 
@@ -21,6 +22,7 @@ const pageSchema = {
       content="راهنمای انتخاب محصولات مراقبت پوست برای فروشگاه‌ها و سالن‌های زیبایی: گروه‌های اصلی اسکین‌کر، پرمخاطب‌ترین دسته‌ها و نکات سفارش عمده محصولات مراقبت پوست ترکیه."
     />
     <link rel="canonical" href={`${SITE.url}/articles/skincare-selection-guide/`} />
+    <SocialMeta title={"راهنمای انتخاب محصولات مراقبت پوست"} description={"راهنمای انتخاب محصولات مراقبت پوست برای فروشگاه‌ها و سالن‌های زیبایی: گروه‌های اصلی اسکین‌کر، پرمخاطب‌ترین دسته‌ها و نکات سفارش عمده محصولات مراقبت پوست ترکیه."} canonical={`${SITE.url}/articles/skincare-selection-guide/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 

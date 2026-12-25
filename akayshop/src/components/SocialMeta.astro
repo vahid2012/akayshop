@@ -1,0 +1,18 @@
+---
+import { SITE } from '../data/site';
+
+type Props = {
+  title: string;
+  description: string;
+  canonical: string;
+};
+
+const { title, description, canonical } = Astro.props;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+---
+
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />

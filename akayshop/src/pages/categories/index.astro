@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Card from '../../components/Card.astro';
 import { CATEGORIES } from '../../data/categories';
@@ -21,6 +22,7 @@ const pageSchema = {
       content="خرید عمده محصولات آرایشی و بهداشتی بر اساس دسته‌بندی: محصولات لب، کرم پودر، ریمل، مراقبت پوست، ضدآفتاب، مراقبت مو، مراقبت بدن و بهداشت شخصی از برندهای ترکیه."
     />
     <link rel="canonical" href={`${SITE.url}/categories/`} />
+    <SocialMeta title={"دسته‌بندی محصولات آرایشی و بهداشتی"} description={"خرید عمده محصولات آرایشی و بهداشتی بر اساس دسته‌بندی: محصولات لب، کرم پودر، ریمل، مراقبت پوست، ضدآفتاب، مراقبت مو، مراقبت بدن و بهداشت شخصی از برندهای ترکیه."} canonical={`${SITE.url}/categories/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { BRANDS, getBrand, getBrandImage } from '../../data/brands';
 import { CATEGORIES } from '../../data/categories';
@@ -31,6 +32,7 @@ const pageSchema = {
       content={`تأمین عمده محصولات ${brand.namePersian} (${brand.name}) از ترکیه برای فروشگاه‌های آرایشی و سالن‌های زیبایی. حداقل سفارش ۵ عدد از هر محصول؛ استعلام قیمت و موجودی از طریق واتساپ.`}
     />
     <link rel="canonical" href={`${SITE.url}/brands/${brand.slug}/`} />
+    <SocialMeta title={`خرید عمده محصولات ${brand.namePersian} (${brand.name})`} description={`تأمین عمده محصولات ${brand.namePersian} (${brand.name}) از ترکیه برای فروشگاه‌های آرایشی و سالن‌های زیبایی. حداقل سفارش ۵ عدد از هر محصول؛ استعلام قیمت و موجودی از طریق واتساپ.`} canonical={`${SITE.url}/brands/${brand.slug}/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 

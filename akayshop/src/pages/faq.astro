@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import { FAQS } from '../data/content';
@@ -25,6 +26,7 @@ const pageSchema = {
       content="پاسخ پرسش‌های رایج درباره خرید عمده محصولات آرایشی و بهداشتی ترکیه از آکای شاپ: حداقل سفارش، زمان تحویل، نحوه استعلام قیمت و شرایط پرداخت."
     />
     <link rel="canonical" href={`${SITE.url}/faq/`} />
+    <SocialMeta title={"سؤالات متداول خرید عمده"} description={"پاسخ پرسش‌های رایج درباره خرید عمده محصولات آرایشی و بهداشتی ترکیه از آکای شاپ: حداقل سفارش، زمان تحویل، نحوه استعلام قیمت و شرایط پرداخت."} canonical={`${SITE.url}/faq/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 

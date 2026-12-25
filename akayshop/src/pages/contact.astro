@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import { EXTERNAL_LINKS } from '../data/external';
@@ -20,6 +21,7 @@ const pageSchema = {
       content="راه‌های ارتباطی آکای شاپ: واتساپ 09143403431، آقای آکای، نشانی ارومیه، خیابان آزادگان، خیابان تیلا، پلاک ۹. برای استعلام عمده محصولات ترکیه پیام دهید."
     />
     <link rel="canonical" href={`${SITE.url}/contact/`} />
+    <SocialMeta title={"تماس با آکای شاپ"} description={"راه‌های ارتباطی آکای شاپ: واتساپ 09143403431، آقای آکای، نشانی ارومیه، خیابان آزادگان، خیابان تیلا، پلاک ۹. برای استعلام عمده محصولات ترکیه پیام دهید."} canonical={`${SITE.url}/contact/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 

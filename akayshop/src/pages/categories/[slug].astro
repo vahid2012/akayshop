@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialMeta from '../../components/SocialMeta.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { CATEGORIES, getCategory } from '../../data/categories';
 import { getBrand } from '../../data/brands';
@@ -26,6 +27,7 @@ const pageSchema = {
     <title>خرید عمده {category.name} از برندهای ترکیه</title>
     <meta name="description" content={category.description} />
     <link rel="canonical" href={`${SITE.url}/categories/${category.slug}/`} />
+    <SocialMeta title={`خرید عمده ${category.name} از برندهای ترکیه`} description={category.description} canonical={`${SITE.url}/categories/${category.slug}/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 

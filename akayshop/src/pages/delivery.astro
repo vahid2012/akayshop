@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import { DELIVERY_NOTE, ORDER_STEPS } from '../data/content';
@@ -21,6 +22,7 @@ const pageSchema = {
       content="زمان تقریبی تحویل سفارش‌های عمده آکای شاپ: ۷ تا ۱۰ روز کاری از ترکیه پس از تأیید سفارش و شرایط تأمین و ارسال. مراحل سفارش را ببینید."
     />
     <link rel="canonical" href={`${SITE.url}/delivery/`} />
+    <SocialMeta title={"شرایط تأمین و تحویل محصولات از ترکیه"} description={"زمان تقریبی تحویل سفارش‌های عمده آکای شاپ: ۷ تا ۱۰ روز کاری از ترکیه پس از تأیید سفارش و شرایط تأمین و ارسال. مراحل سفارش را ببینید."} canonical={`${SITE.url}/delivery/`} />
     <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   </fragment>
 
